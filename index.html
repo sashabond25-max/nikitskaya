@@ -3749,7 +3749,10 @@ function renderMonth(prefix){
     const maxTotal=Math.max(...admins.map(a=>a.total),1);
     const maxTovar=Math.max(...admins.map(a=>a.tovar),1);
     const maxAbon=Math.max(...admins.map(a=>a.abon),1);
-    admins.forEach((adm,rank)=>{
+    const tableAdmins = weekKey === '23–29 ноя'
+      ? admins.filter(admin => !['Вика','Аня К','Настя'].includes(admin.name))
+      : admins;
+    tableAdmins.forEach((adm,rank)=>{
       const tr=document.createElement('tr');
       const bc=rank===0?'b1':rank===1?'b2':rank===2?'b3':'bn';
       const pb=Math.round(adm.total/maxTotal*100);
