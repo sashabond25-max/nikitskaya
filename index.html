@@ -122,7 +122,7 @@ td.r{text-align:right;font-variant-numeric:tabular-nums}
 <header class="hd">
   <div class="hd-logo">
     <svg viewBox="0 0 30 30" fill="none"><ellipse cx="15" cy="15" rx="9.5" ry="9.5" stroke="#fdf6f0" stroke-width="1.1"/><ellipse cx="15" cy="15" rx="13.5" ry="5.5" stroke="#fdf6f0" stroke-width="1.1" transform="rotate(-24 15 15)"/></svg>
-    <div><div class="hd-name">Yoga Space · Никитская</div><div class="hd-sub">обновлено 30 ноя 2026</div></div>
+    <div><div class="hd-name">Yoga Space · Никитская</div><div class="hd-sub">обновлено 6 дек 2026</div></div>
   </div>
   <div class="hd-badge" id="hd-badge">2026</div>
 </header>
@@ -138,6 +138,7 @@ td.r{text-align:right;font-variant-numeric:tabular-nums}
   <button class="mbtn" onclick="showMonth('sep',this)">Сентябрь</button>
   <button class="mbtn" onclick="showMonth('oct',this)">Октябрь</button>
   <button class="mbtn" onclick="showMonth('nov',this)">Ноябрь</button>
+  <button class="mbtn" onclick="showMonth('dec',this)">Декабрь</button>
 </nav>
 
 <!-- [FIX 9] Объединили "Продажи" и "По категориям" → "Продажи" -->
@@ -1612,6 +1613,167 @@ td.r{text-align:right;font-variant-numeric:tabular-nums}
 </div>
 
 </div><!-- /month-nov -->
+<div class="mpane" id="month-dec">
+
+<!-- СЕН · Продажи -->
+<div class="sec active" id="dec-sec-sales">
+  <p class="eyebrow">Продажи · декабрь 2026</p>
+  <div class="cards">
+    <div class="card"><div class="card-lbl">Итого за период</div><div class="card-val" id="decs-total">—</div><div class="card-sub">услуги и товары с 1 декабря</div></div>
+    <div class="card"><div class="card-lbl">Абонементы</div><div class="card-val" id="decs-abon">—</div><div class="card-sub">услуги студии</div></div>
+    <div class="card orange"><div class="card-lbl">Товары</div><div class="card-val orange" id="decs-tovar">—</div><div class="card-sub">розничные продажи</div></div>
+    <div class="card purple"><div class="card-lbl">План / нед.</div><div class="card-val purple" id="decs-plan">—</div><div class="card-sub">нет данных</div></div>
+  </div>
+  <div class="panel">
+    <h3>Продажи по неделям</h3><div class="panel-sub">абонементы и товары · декабрь 2026</div>
+    <div class="chart-h"><canvas id="chartDecWeekly"></canvas></div>
+    <div class="legend">
+      <div class="leg"><div class="leg-dot" style="background:var(--g)"></div>Абонементы</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--o)"></div>Товары</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--pu);height:3px;border-radius:0;border-top:2px dashed var(--pu)"></div>План</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Детализация по неделям</h3><div class="panel-sub"></div>
+    <div class="twrap"><table>
+      <thead><tr><th>Неделя</th><th class="r">Абонементы</th><th class="r">Товары</th><th class="r">Итого</th><th class="r">% плана нед.</th><th class="r">Накоплено</th><th class="r">Посещения</th></tr></thead>
+      <tbody id="decWeekTable"></tbody>
+    </table></div>
+  </div>
+  <div class="chart-row">
+    <div class="panel" style="margin-bottom:0">
+      <h3>Услуги по времени</h3><div class="panel-sub">утро · вечер · выходные</div>
+      <div class="chart-h sm"><canvas id="chartDecAbonCats"></canvas></div>
+      <div class="legend" style="margin-top:8px">
+        <div class="leg"><div class="leg-dot" style="background:var(--g)"></div>Выходные</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--o)"></div>Вечер</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--b)"></div>Утро</div>
+      </div>
+    </div>
+    <div class="panel" style="margin-bottom:0">
+      <h3>Товары по времени</h3><div class="panel-sub">утро · вечер · выходные</div>
+      <div class="chart-h sm"><canvas id="chartDecTovarCats"></canvas></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Детализация по категориям</h3><div class="panel-sub">Первая неделя показана целиком. В итог декабря входят оплаты с 1 декабря.</div>
+    <div class="twrap"><table id="decCatsTable">
+      <thead><tr><th>Категория</th><th class="r">30 ноя–6 дек</th><th class="r" style="background:#4a5429">Итого декабрь</th></tr></thead>
+      <tbody id="decCatsTableBody"></tbody>
+    </table></div>
+  </div>
+<div class="panel"><h3>Новые абонементы «Все студии»</h3><div class="panel-sub">30 ноября – 6 декабря</div>
+ <div class="twrap"><table><thead><tr><th>Абонемент</th><th class="r">Продано</th><th class="r">Оплачено</th></tr></thead><tbody>
+ <tr><td>5 занятий</td><td class="r">3</td><td class="r">26 600 ₽</td></tr>
+ <tr><td>10 занятий</td><td class="r">19</td><td class="r">274 144 ₽</td></tr>
+ <tr><td>20 занятий</td><td class="r">1</td><td class="r">30 300 ₽</td></tr>
+ </tbody></table></div></div>
+</div>
+
+<!-- СЕН · Посещения и конверсия -->
+<div class="sec" id="dec-sec-visits">
+  <p class="eyebrow">Посещения и конверсия · декабрь 2026</p>
+  <div class="cards">
+    <div class="card blue"><div class="card-lbl">Всего посещений</div><div class="card-val blue" id="decv-total">—</div><div class="card-sub">с 1 декабря</div></div>
+    <div class="card blue"><div class="card-lbl">Первых за декабрь</div><div class="card-val blue" id="decv-first-month">—</div><div class="card-sub">пробные + приведи друга</div></div>
+    <div class="card purple"><div class="card-lbl">Продано First</div><div class="card-val purple" id="decv-first-sold">—</div><div class="card-sub">с 1 декабря</div></div>
+    <div class="card"><div class="card-lbl">Конверсия First</div><div class="card-val" id="decv-conv">—</div><div class="card-sub">от первых посещений</div></div>
+  </div>
+  <div class="panel" id="visitsPanelDec">
+    <h3>Посещения — детализация</h3>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;padding-left:13px">
+      <button class="vbtn active" onclick="switchVisitView('dec','weeks',this)">По неделям</button>
+      <button class="vbtn" onclick="switchVisitView('dec','days',this)">По дням недели</button>
+      <button class="vbtn" onclick="switchVisitView('dec','hours',this)">По часам</button>
+    </div>
+    <div class="chart-h" id="visitChartWrapDec"><canvas id="chartDecVisits"></canvas></div>
+    <div class="legend" id="visitLegendDec">
+      <div class="leg"><div class="leg-dot" style="background:var(--b)"></div>Утро до 15:30</div>
+      <div class="leg"><div class="leg-dot" style="background:#aeb49c"></div>Выходные</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--o)"></div>Вечер 15:30+</div>
+      <div class="leg"><div class="leg-dot" style="background:rgba(202,231,251,.7)"></div>Данных нет</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--g);border-radius:50%"></div>Первые посещения (линия)</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Детализация по неделям</h3><div class="panel-sub"></div>
+    <div class="twrap"><table>
+      <thead><tr><th>Неделя</th><th class="r">Всего</th><th class="r">Динамика</th><th class="r">Первые посещения</th><th class="r">%</th></tr></thead>
+      <tbody id="decVisitTable"></tbody>
+    </table></div>
+  </div>
+  <div class="panel">
+    <h3>Первые посещения и покупки First</h3><div class="panel-sub">по неделям</div>
+    <div class="chart-h"><canvas id="chartDecTrialWeeks"></canvas></div>
+    <div class="legend">
+      <div class="leg"><div class="leg-dot" style="background:var(--pu)"></div>Первые посещения</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--o);height:3px;border-radius:0;width:16px"></div>% конверсии</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>First — разрез по абонементам</h3><div class="panel-sub">декабрь 2026</div>
+    <div style="position:relative;height:360px;width:100%"><canvas id="chartDecTrialPie2"></canvas></div>
+    <div id="decTrialPieLegend2"></div>
+  </div>
+  <canvas id="chartDecTrialPie" style="display:none"></canvas>
+  <div id="decTrialPieLegend" style="display:none"></div>
+  <div id="dectr-trial" style="display:none"></div>
+  <div id="dectr-conv" style="display:none"></div>
+  <div id="dectr-avg" style="display:none"></div>
+</div>
+
+<!-- СЕН · Администраторы -->
+<div class="sec" id="dec-sec-admins">
+  <p class="eyebrow">Администраторы · декабрь 2026</p>
+  <div class="cards">
+    <div class="card"><div class="card-lbl">Всего продаж</div><div class="card-val" id="deca-total">—</div><div class="card-sub" id="deca-week-label">текущая неделя</div></div>
+    <div class="card"><div class="card-lbl">Услуги</div><div class="card-val" id="deca-abon">—</div><div class="card-sub">абонементы</div></div>
+    <div class="card orange"><div class="card-lbl">Товары</div><div class="card-val orange" id="deca-tovar">—</div><div class="card-sub">розничные</div></div>
+    <div class="card blue"><div class="card-lbl">Среднее в смену</div><div class="card-val blue" id="deca-avg">—</div><div class="card-sub">все смены</div></div>
+    <div class="card"><div class="card-lbl">Лидер</div><div class="card-val sm" id="deca-leader">—</div><div class="card-sub" id="deca-leader-val">—</div></div>
+    <div class="card purple"><div class="card-lbl">Продажи First</div><div class="card-val purple" id="deca-new">—</div><div class="card-sub" id="deca-new-rub">—</div></div>
+    <div class="card orange"><div class="card-lbl">Ср. чек новичка</div><div class="card-val orange" id="deca-new-avg">—</div><div class="card-sub">First 20%</div></div>
+  </div>
+  <div class="week-tabs" id="decAdminWeekTabs"></div>
+  <div class="panel">
+    <h3>Детализация</h3><div class="panel-sub" id="decAdminWeekLabel">—</div>
+    <div class="twrap"><table>
+      <thead><tr><th style="width:32px">#</th><th>Администратор</th><th class="r">Услуги</th><th class="r">Товары</th><th class="r">Итого</th><th class="r">Смены</th><th class="r">В смену</th><th class="r">First, шт.</th><th class="r">Новым, руб.</th></tr></thead>
+      <tbody id="decAdminTable"></tbody>
+    </table></div>
+  </div>
+  <div class="panel">
+    <h3>Услуги и товары по администраторам</h3><div class="panel-sub" id="decAdminChartLabel">—</div>
+    <div class="chart-h"><canvas id="chartDecAdmins"></canvas></div>
+    <div class="legend">
+      <div class="leg"><div class="leg-dot" style="background:var(--g)"></div>Услуги</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--o)"></div>Товары</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Продажи новичкам — First 20%</h3><div class="panel-sub"></div>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+      <div style="flex:1;min-width:260px;position:relative;height:200px"><canvas id="chartDecNewbies"></canvas></div>
+      <div id="decNewbiesLegend" style="flex:1;min-width:200px;font-size:12px;line-height:2.1;align-self:center"></div>
+    </div>
+    <div id="decNewbiesTypes" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--light);display:none"></div>
+  </div>
+  <div class="panel" id="decTovarCatsPanel">
+    <h3>Товары · категории</h3>
+    <div class="panel-sub" id="decTovarCatsLabel">—</div>
+    <div id="decTovarCatsBody"></div>
+  </div>
+  <div class="panel">
+    <h3>Продажа первого абонемента новичкам</h3><div class="panel-sub" id="decFirstDayLabel">—</div>
+    <div class="twrap"><table>
+      <thead><tr><th>Администратор</th><th class="r">Пробных гостей</th><th class="r">Продажи, шт.</th><th class="r">Продажи, руб.</th><th class="r">Конверсия</th><th>Тип абонементов</th></tr></thead>
+      <tbody id="decFirstDayTable"></tbody>
+    </table></div>
+  </div>
+  <div id="decShiftsBreakdown" class="panel"></div>
+</div>
+
+</div><!-- /month-dec -->
 
 </div><!-- /main -->
 
@@ -1620,21 +1782,22 @@ Chart.register(ChartDataLabels);
 
 // ── ДАННЫЕ ────────────────────────────────────
 const WEEKS={
-  labels:['9–15 мар','16–22 мар','23–29 мар','30 мар–5 апр','6–12 апр','13–19 апр','20–26 апр','27 апр–3 мая','4–10 мая','11–17 мая','18–24 мая','25–31 мая','1–7 июн','8–14 июн','15–21 июн','22–28 июн','29 июн–5 июл','6–12 июл','13–19 июл','20–26 июл','27 июл–2 авг','3–9 авг','10–16 авг','17–23 авг','24–30 авг','31 авг–6 сен','7–13 сен','14–20 сен','21–27 сен','28 сен–4 окт','5–11 окт','12–18 окт','19–25 окт','26 окт–1 ноя','2–8 ноя','9–15 ноя','16–22 ноя','23–29 ноя'],
-  abon:  [479000,505000,578000,616000,456000,664590,476300,565860,409460,559665,773110,704310,421810,489840,475821,536528,453430,448457,412380,480211,707672,549810,662730,421694,632101,400950,629640,562601,359545,507226,609887,489420,573269,536750,577730,1034520,530678,353787.67],
-  tovar: [64000, 39000, 62000, 50000, 50000, 53986, 33668,53969, 47197, 48198, 77801,40186, 52726, 22300, 54179, 77750,37960, 59435, 55118, 66528, 59055, 46320, 57573, 39919, 55640, 49800, 47391, 45825,57954,37708,39826,67005,33283,91279,116220,61937,57310,27925.33],
-  visits:[331,310,339,338,350,359,352,297,276,311,318,320,289,286,324,322,321,294,317,317,321,313,327,313,383,293,360,306,314,310,309,282,329,330,312,340,350,308],
-  first: [32, 40, 37, 28, 39, 37, 34, 21, 27, 25, 34,12, 25,27, 22, 20,34, 36, 30, 30, 41, 27, 29, 36, 47, 43, 57, 50,39,55,40,50,29,39,34,48,33,22],
-  plan:  [587000,587000,587000,607000,607000,607000,607000,607000,607000,607000,607000,607000,607000,607000,607000,607000,587000,587000,587000,587000,587000,587000,587000,587000,587000,606000,606000,606000,606000,606000,587000,587000,587000,587000,587000,587000,587000,587000],
-  sepPart:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,418999,0,0,0,0,0,0,0,0,0,0,0,0],
-  isMarch:    [true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
-  isMay:      [false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
-  isJune:     [false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
-  isJuly:     [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
-  isAugust:   [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false],
-  isSeptember:[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false],
-  isOctober:  [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false],
-  isNovember: [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true],
+  labels:['9–15 мар','16–22 мар','23–29 мар','30 мар–5 апр','6–12 апр','13–19 апр','20–26 апр','27 апр–3 мая','4–10 мая','11–17 мая','18–24 мая','25–31 мая','1–7 июн','8–14 июн','15–21 июн','22–28 июн','29 июн–5 июл','6–12 июл','13–19 июл','20–26 июл','27 июл–2 авг','3–9 авг','10–16 авг','17–23 авг','24–30 авг','31 авг–6 сен','7–13 сен','14–20 сен','21–27 сен','28 сен–4 окт','5–11 окт','12–18 окт','19–25 окт','26 окт–1 ноя','2–8 ноя','9–15 ноя','16–22 ноя','23–29 ноя','30 ноя–6 дек'],
+  abon:  [479000,505000,578000,616000,456000,664590,476300,565860,409460,559665,773110,704310,421810,489840,475821,536528,453430,448457,412380,480211,707672,549810,662730,421694,632101,400950,629640,562601,359545,507226,609887,489420,573269,536750,577730,1034520,530678,353787.67,532919],
+  tovar: [64000, 39000, 62000, 50000, 50000, 53986, 33668,53969, 47197, 48198, 77801,40186, 52726, 22300, 54179, 77750,37960, 59435, 55118, 66528, 59055, 46320, 57573, 39919, 55640, 49800, 47391, 45825,57954,37708,39826,67005,33283,91279,116220,61937,57310,27925.33,32561.25],
+  visits:[331,310,339,338,350,359,352,297,276,311,318,320,289,286,324,322,321,294,317,317,321,313,327,313,383,293,360,306,314,310,309,282,329,330,312,340,350,308,274],
+  first: [32, 40, 37, 28, 39, 37, 34, 21, 27, 25, 34,12, 25,27, 22, 20,34, 36, 30, 30, 41, 27, 29, 36, 47, 43, 57, 50,39,55,40,50,29,39,34,48,33,22,24],
+  plan:  [587000,587000,587000,607000,607000,607000,607000,607000,607000,607000,607000,607000,607000,607000,607000,607000,587000,587000,587000,587000,587000,587000,587000,587000,587000,606000,606000,606000,606000,606000,587000,587000,587000,587000,587000,587000,587000,587000,587000],
+  sepPart:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,418999,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  isMarch:    [true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
+  isMay:      [false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
+  isJune:     [false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
+  isJuly:     [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
+  isAugust:   [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false],
+  isSeptember:[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false],
+  isOctober:  [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false],
+  isNovember: [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false],
+  isDecember: [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true],
 };
 WEEKS.total=WEEKS.abon.map((a,i)=>a+WEEKS.tovar[i]);
 
@@ -1678,16 +1841,16 @@ const CATS_SEP_TIME={
 };
 
 const VISITS_TIME={
-  morn: [null,null,null,null,null,114,96,135,85, 103,137,100,70,65, 115,130,116,110,67, 95, 108,101,117,111,108,66, 94, 72,75,84,90,77,96,85,97,101,100,90],
-  eve:  [null,null,null,null,null,122,148,77, 104,108,85, 121,121,106,94, 107,120,101,148,103, 129,137,118,114,161,129,154,129,121,132,118,112,140,126,117,124,126,125],
-  wknd: [null,null,null,null,null,123,108,85, 87, 100,96, 99, 72,88, 115,85, 85, 83, 102,119, 84, 75, 92, 88, 114,98, 112,105,118,94,101,93,93,119,98,115,124,93],
+  morn: [null,null,null,null,null,114,96,135,85, 103,137,100,70,65, 115,130,116,110,67, 95, 108,101,117,111,108,66, 94, 72,75,84,90,77,96,85,97,101,100,90,71],
+  eve:  [null,null,null,null,null,122,148,77, 104,108,85, 121,121,106,94, 107,120,101,148,103, 129,137,118,114,161,129,154,129,121,132,118,112,140,126,117,124,126,125,103],
+  wknd: [null,null,null,null,null,123,108,85, 87, 100,96, 99, 72,88, 115,85, 85, 83, 102,119, 84, 75, 92, 88, 114,98, 112,105,118,94,101,93,93,119,98,115,124,93,100],
 };
 
 const TRIAL={
   labels:WEEKS.labels,isMarch:WEEKS.isMarch,
-  visits:[331,310,339,338,350,359,352,297,276,311,318,320,289,286,324,322,321,294,317,317,321,313,327,313,383,293,360,306,314,310,309,282,329,330,312,340,350,308],
-  trial: [32, 40, 37, 28, 39, 32, 34, 21, 27, 25, 34,29, 25,27, 22, 20,34, 36, 30, 30, 41, 27, 29, 36, 47, 43, 57, 50,39,55,40,50,29,39,34,48,33,22],
-  conversion:[3,4,4,5,5,8,9,8,8,7,9,12,5,5,13,5,10,14,8,11,10,9,7,7,14,10,9,12,8,5,12,9,4,12,5,11,4,4],
+  visits:[331,310,339,338,350,359,352,297,276,311,318,320,289,286,324,322,321,294,317,317,321,313,327,313,383,293,360,306,314,310,309,282,329,330,312,340,350,308,274],
+  trial: [32, 40, 37, 28, 39, 32, 34, 21, 27, 25, 34,29, 25,27, 22, 20,34, 36, 30, 30, 41, 27, 29, 36, 47, 43, 57, 50,39,55,40,50,29,39,34,48,33,22,24],
+  conversion:[3,4,4,5,5,8,9,8,8,7,9,12,5,5,13,5,10,14,8,11,10,9,7,7,14,10,9,12,8,5,12,9,4,12,5,11,4,4,5],
 };
 
 
@@ -1988,6 +2151,7 @@ const ADMINS_WEEKLY={
     {name:'Вика',   abon:149200,tovar:11000,shifts:5, shifts_morn:5,shifts_eve:0,shifts_p:5, newQty:2,newRub:21200},
   ],
   '23–29 ноя':[{"name":"Марина","abon":71287.67,"tovar":8935.58,"shifts":4,"shifts_morn":2,"shifts_eve":2,"shifts_p":0,"newQty":1,"newRub":7600},{"name":"Даша","abon":77540,"tovar":9371.25,"shifts":4,"shifts_morn":1,"shifts_eve":3,"shifts_p":1,"newQty":2,"newRub":27200},{"name":"Маша","abon":27440,"tovar":6087,"shifts":3,"shifts_morn":2,"shifts_eve":1,"shifts_p":2,"newQty":0,"newRub":0},{"name":"Лера З","abon":25920,"tovar":3200,"shifts":2,"shifts_morn":1,"shifts_eve":1,"shifts_p":1,"newQty":1,"newRub":7600},{"name":"Лера","abon":12240,"tovar":331.5,"shifts":1,"shifts_morn":1,"shifts_eve":0,"shifts_p":3,"newQty":0,"newRub":0},{"name":"Аня К","abon":4000,"tovar":0,"shifts":0,"shifts_morn":0,"shifts_eve":0,"shifts_p":0,"newQty":0,"newRub":0},{"name":"Настя","abon":0,"tovar":0,"shifts":0,"shifts_morn":0,"shifts_eve":0,"shifts_p":0,"newQty":0,"newRub":0},{"name":"Вика","abon":0,"tovar":0,"shifts":0,"shifts_morn":0,"shifts_eve":0,"shifts_p":0,"newQty":0,"newRub":0}],
+  '30 ноя–6 дек':[{"name":"Лера З","abon":141400,"tovar":6775,"shifts":5,"shifts_morn":3,"shifts_eve":2,"shifts_p":0,"newQty":2,"newRub":34000},{"name":"Марина","abon":150944,"tovar":11236.5,"shifts":4,"shifts_morn":1,"shifts_eve":3,"shifts_p":1,"newQty":0,"newRub":0},{"name":"Лера","abon":108800,"tovar":5120,"shifts":2,"shifts_morn":2,"shifts_eve":0,"shifts_p":2,"newQty":1,"newRub":9500},{"name":"Маша","abon":2700,"tovar":9239.75,"shifts":2,"shifts_morn":0,"shifts_eve":2,"shifts_p":1,"newQty":2,"newRub":15200},{"name":"Даша","abon":32000,"tovar":190,"shifts":1,"shifts_morn":1,"shifts_eve":0,"shifts_p":1,"newQty":0,"newRub":0},{"name":"Лера Б","abon":0,"tovar":0,"shifts":0,"shifts_morn":0,"shifts_eve":0,"shifts_p":2,"newQty":0,"newRub":0}],
 };
 // Рейтинг = среднее место по 3 категориям: услуги/смену, товары/смену, кол-во проданных First (шт).
 // При равенстве значений место общее (1-1-2), при равенстве среднего места — приоритет по обороту.
@@ -2026,6 +2190,8 @@ const OCT_ADMIN_WEEKS=['28 сен–4 окт','5–11 окт','12–18 окт','
 const OCT_WEEKS_ACTUAL=['5–11 окт','12–18 окт','19–25 окт','26 окт–1 ноя'];
 const NOV_ADMIN_WEEKS=['26 окт–1 ноя','2–8 ноя','9–15 ноя','16–22 ноя','23–29 ноя'];
 const NOV_WEEKS_ACTUAL=['2–8 ноя','9–15 ноя','16–22 ноя','23–29 ноя'];
+const DEC_ADMIN_WEEKS=['30 ноя–6 дек'];
+const DEC_WEEKS_ACTUAL=DEC_ADMIN_WEEKS;
 const CATS_OCT_TIME={
   labels:['28 сен–4 окт','5–11 окт','12–18 окт','19–25 окт','26 окт–1 ноя'],
   abon:{morn:[119910,263470,123680,138480,229020],eve:[220180,169370,155830,151940,117050],wknd:[148692,104465,199910,254120,173680]},
@@ -2036,6 +2202,7 @@ const CATS_NOV_TIME={
   abon:{morn:[229020,272150,179160,255600,102527.67],eve:[117050,127380,176700,97318,143260],wknd:[173680,164700,640760,135540,42840]},
   tovar:{morn:[32055,19727,20819,30753,6870.83],eve:[25183,78467,16697,12340,13414],wknd:[34041,18026,24421,14217,7640.5]},
 };
+const CATS_DEC_TIME={labels:['30 ноя–6 дек'],abon:{morn:[215800],eve:[122244],wknd:[146200]},tovar:{morn:[5772],eve:[12429.50],wknd:[14359.75]}};
 const TRIAL_PIE_OCT={
   labels:['Марина','Лера','Настя','Аня К','Вика','Лера З','Маша'],
   conversions:[19,4,3,7,3,5,1],
@@ -2055,6 +2222,8 @@ const TRIAL_PIE2_NOV={
   revenue: [83600,190400,60600,42000],
   colors: ['#5c6937','#e8c87a','#9b89c4','#F0803B']
 };
+const TRIAL_PIE_DEC={"labels":["Лера З","Лера"],"conversions":[2,1],"revenue":[34000,9500],"colors":["#9b89c4","#A2B9C9"]};
+const TRIAL_PIE2_DEC={"labels":["5 занятий · Все студии","10 занятий · Все студии"],"qty":[1,2],"revenue":[9500,34000],"colors":["#5c6937","#e8c87a"]};
 
 
 
@@ -2259,6 +2428,7 @@ colors:['#5C6937','#A2B9C9','#9b89c4','#e8c87a'],
 types:[{label:'8 занятий',qty:2},{label:'4 занятия',qty:1},{label:'Безлимит 1 мес',qty:1}]
   },
   '23–29 ноя':{"labels":["Даша","Марина","Лера З"],"qty":[2,1,1],"revenue":[27200,7600,7600],"colors":["#b675c7","#5C6937","#9b89c4"],"types":[{"label":"4 занятия","qty":2},{"label":"8 занятий","qty":2}]},
+  '30 ноя–6 дек':{"labels":["Лера З","Лера","Маша"],"qty":[2,1,2],"revenue":[34000,9500,15200],"colors":["#9b89c4","#A2B9C9","#e8a07a"],"types":[{"label":"10 занятий · Все студии","qty":2},{"label":"5 занятий · Все студии","qty":1},{"label":"4 занятия · прежний абонемент","qty":2}]},
 };
 const NEWBIES=NEWBIES_WEEKLY['25–31 мая'];
 // TRIAL_PIE агрегируется по всем неделям мая (определяется здесь, после NEWBIES_WEEKLY)
@@ -2677,6 +2847,7 @@ const FIRST_DAY_WEEKLY={
     total:{trial:26, soldQty:4, soldRub:55800, conv:15}
   },
   '23–29 ноя':{"rows":[{"name":"Марина","trial":9,"soldQty":1,"soldRub":7600,"conv":11,"types":[{"label":"4 занятия","qty":1}]},{"name":"Даша","trial":4,"soldQty":2,"soldRub":27200,"conv":50,"types":[{"label":"8 занятий","qty":2}]},{"name":"Маша","trial":9,"soldQty":0,"soldRub":0,"conv":0,"types":[]},{"name":"Лера З","trial":1,"soldQty":1,"soldRub":7600,"conv":100,"types":[{"label":"4 занятия","qty":1}]},{"name":"Лера","trial":3,"soldQty":0,"soldRub":0,"conv":0,"types":[]},{"name":"Аня К","trial":0,"soldQty":0,"soldRub":0,"conv":0,"types":[]},{"name":"Настя","trial":0,"soldQty":0,"soldRub":0,"conv":0,"types":[]},{"name":"Вика","trial":0,"soldQty":0,"soldRub":0,"conv":0,"types":[]}],"total":{"trial":26,"soldQty":4,"soldRub":42400,"conv":15}},
+  '30 ноя–6 дек':{"rows":[{"name":"Лера З","trial":3,"soldQty":2,"soldRub":34000,"conv":67,"types":[{"label":"10 занятий · Все студии","qty":2}]},{"name":"Марина","trial":6,"soldQty":0,"soldRub":0,"conv":0,"types":[]},{"name":"Лера","trial":9,"soldQty":1,"soldRub":9500,"conv":11,"types":[{"label":"5 занятий · Все студии","qty":1}]},{"name":"Маша","trial":8,"soldQty":2,"soldRub":15200,"conv":25,"types":[{"label":"4 занятия · прежний абонемент","qty":2}]},{"name":"Даша","trial":0,"soldQty":0,"soldRub":0,"conv":0,"types":[]},{"name":"Лера Б","trial":0,"soldQty":0,"soldRub":0,"conv":0,"types":[]}],"total":{"trial":26,"soldQty":5,"soldRub":58700,"conv":19}},
 };
 const FIRST_DAY=FIRST_DAY_WEEKLY['25–31 мая'];
 
@@ -2690,6 +2861,7 @@ const MONTHLY={
   aug:{total:2939714,abon:2674545,tovar:265169},
   oct:{total:2762168,abon:2511174,tovar:250994}, // 1С октябрь 2 585 468 + выплата Фитмост 176 700; tovar = Товары 210 584 + Сертификат 40 410
   nov:null,
+  dec:null,
   sep:{total:2641179,abon:2408793,tovar:232386},
 };
 
@@ -2715,11 +2887,11 @@ const planPill=(p)=>{
 const VISITS_DAYS = {
   labels: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
   isWknd: [false,false,false,false,false,true,true],
-  visits: [59,37,42,41,36,40,53]
+  visits: [31,44,34,30,35,56,44]
 };
 const VISITS_HOURS = {
   labels: ['6:00','7:00','8:00','9:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'],
-  visits: [22,8,10,2,11,23,21,28,35,10,14,23,13,43,45],
+  visits: [22,1,12,3,23,16,21,33,17,11,5,22,14,46,28],
   // утро = до 16 (включая 15), вечер = с 16
   colors: function(){
     return this.labels.map(h=>{
@@ -2733,13 +2905,13 @@ const VISITS_HOURS = {
 const _visitCharts = {};
 
 function switchVisitView(pfx, view, btn){
-  const panelId = pfx==='mar' ? 'visitsPanelMar' : pfx==='may' ? 'visitsPanelMay' : pfx==='jun' ? 'visitsPanelJun' : pfx==='jul' ? 'visitsPanelJul' : pfx==='aug' ? 'visitsPanelAug' : pfx==='sep' ? 'visitsPanelSep' : pfx==='oct' ? 'visitsPanelOct' : pfx==='nov' ? 'visitsPanelNov' : 'visitsPanelApr';
+  const panelId = pfx==='mar' ? 'visitsPanelMar' : pfx==='may' ? 'visitsPanelMay' : pfx==='jun' ? 'visitsPanelJun' : pfx==='jul' ? 'visitsPanelJul' : pfx==='aug' ? 'visitsPanelAug' : pfx==='sep' ? 'visitsPanelSep' : pfx==='oct' ? 'visitsPanelOct' : pfx==='dec' ? 'visitsPanelDec':pfx==='nov' ? 'visitsPanelNov' : 'visitsPanelApr';
   const panel = document.getElementById(panelId);
   panel.querySelectorAll('.vbtn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
 
-  const canvasId='chart'+(pfx==='mar'?'Mar':pfx==='may'?'May':pfx==='jun'?'Jun':pfx==='jul'?'Jul':pfx==='aug'?'Aug':pfx==='sep'?'Sep':pfx==='oct'?'Oct':pfx==='nov'?'Nov':'Apr')+'Visits';
-  const legendId='visitLegend'+(pfx==='mar'?'Mar':pfx==='may'?'May':pfx==='jun'?'Jun':pfx==='jul'?'Jul':pfx==='aug'?'Aug':pfx==='sep'?'Sep':pfx==='oct'?'Oct':pfx==='nov'?'Nov':'Apr');
+  const canvasId='chart'+(pfx==='mar'?'Mar':pfx==='may'?'May':pfx==='jun'?'Jun':pfx==='jul'?'Jul':pfx==='aug'?'Aug':pfx==='sep'?'Sep':pfx==='oct'?'Oct':pfx==='dec'?'Dec':pfx==='nov'?'Nov':'Apr')+'Visits';
+  const legendId='visitLegend'+(pfx==='mar'?'Mar':pfx==='may'?'May':pfx==='jun'?'Jun':pfx==='jul'?'Jul':pfx==='aug'?'Aug':pfx==='sep'?'Sep':pfx==='oct'?'Oct':pfx==='dec'?'Dec':pfx==='nov'?'Nov':'Apr');
 
   // Destroy old chart
   if(_visitCharts[pfx]){_visitCharts[pfx].destroy();delete _visitCharts[pfx];}
@@ -2760,9 +2932,9 @@ function switchVisitView(pfx, view, btn){
       _idxFilt=WEEKS.isJuly?WEEKS.isJuly.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
     } else if(pfx==='aug'){
       _idxFilt=WEEKS.isAugust?WEEKS.isAugust.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
-    } else if(pfx==='sep'||pfx==='oct'||pfx==='nov'){
-      const _prevArr=pfx==='nov'?WEEKS.isOctober:pfx==='oct'?WEEKS.isSeptember:WEEKS.isAugust;
-      const _curArr=pfx==='nov'?WEEKS.isNovember:pfx==='oct'?WEEKS.isOctober:WEEKS.isSeptember;
+    } else if(pfx==='sep'||pfx==='oct'||pfx==='nov'||pfx==='dec'){
+      const _prevArr=pfx==='dec'?WEEKS.isNovember:pfx==='nov'?WEEKS.isOctober:pfx==='oct'?WEEKS.isSeptember:WEEKS.isAugust;
+      const _curArr=pfx==='dec'?WEEKS.isDecember:pfx==='nov'?WEEKS.isNovember:pfx==='oct'?WEEKS.isOctober:WEEKS.isSeptember;
       const _augI=_prevArr?_prevArr.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
       const _sepI=_curArr?_curArr.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
       const _lastAug=_augI.length>0?_augI[_augI.length-1]:null;
@@ -2779,22 +2951,22 @@ function switchVisitView(pfx, view, btn){
     legend.innerHTML=`
       <div class="leg"><div class="leg-dot" style="background:var(--g)"></div>Будни</div>
       <div class="leg"><div class="leg-dot" style="background:var(--o)"></div>Выходные</div>
-      <div class="leg" style="color:var(--muted);font-size:11px">23–29 ноя (посл. неделя) · итого ${VISITS_DAYS.visits.reduce((s,v)=>s+v,0)}</div>`;
+      <div class="leg" style="color:var(--muted);font-size:11px">30 ноя–6 дек (посл. неделя) · итого ${VISITS_DAYS.visits.reduce((s,v)=>s+v,0)}</div>`;
   } else {
     _visitCharts[pfx]=buildVisitHoursChart(canvasId);
     legend.innerHTML=`
-      <div class="leg"><div class="leg-dot" style="background:var(--b)"></div>Утро до 16:00 · 90 чел.</div>
-      <div class="leg"><div class="leg-dot" style="background:#aeb49c"></div>Выходные · 93 чел.</div>
-      <div class="leg"><div class="leg-dot" style="background:var(--o)"></div>Вечер 16:00+ · 125 чел.</div>`;
+      <div class="leg"><div class="leg-dot" style="background:var(--b)"></div>Утро до 16:00 · 71 чел.</div>
+      <div class="leg"><div class="leg-dot" style="background:#aeb49c"></div>Выходные · 100 чел.</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--o)"></div>Вечер 16:00+ · 103 чел.</div>`;
   }
 }
 
 const WEEKS_WINDOW=9; // показываем максимум 2 месяца истории
 function buildVisitWeeksChart(canvasId,isMar,idxFilter){
   // Утро 6-11, День 12-16, Вечер 17+
-  const _morn = [null,null,null,null,null,106,81,71,85, 103,137,100,70,65, 115,130,116,110,67, 95, 108,101,117,111,108,66, 94,72,75,84,90,77,96,85,97,101,100,90];
-  const _eve  = [null,null,null,null,null,130,126,141,104,108,85, 121,121,106,94, 107,120,101,148,103, 129,137,118,114,161,129,154,129,121,132,118,112,140,126,117,124,126,125];
-  const _wknd = [null,null,null,null,null,123,94,85,87, 100,96, 99,72,88, 115,85, 85, 83, 102,119, 84, 75, 92, 88, 114,98, 112,105,118,94,101,93,93,119,98,115,124,93];
+  const _morn = [null,null,null,null,null,106,81,71,85, 103,137,100,70,65, 115,130,116,110,67, 95, 108,101,117,111,108,66, 94,72,75,84,90,77,96,85,97,101,100,90,71];
+  const _eve  = [null,null,null,null,null,130,126,141,104,108,85, 121,121,106,94, 107,120,101,148,103, 129,137,118,114,161,129,154,129,121,132,118,112,140,126,117,124,126,125,103];
+  const _wknd = [null,null,null,null,null,123,94,85,87, 100,96, 99,72,88, 115,85, 85, 83, 102,119, 84, 75, 92, 88, 114,98, 112,105,118,94,101,93,93,119,98,115,124,93,100];
   const _total= WEEKS.visits;
   const _first= WEEKS.first;
   // Apply index filter for May comparison view
@@ -3068,11 +3240,12 @@ const CATS_WEEKLY = {
       {name:'Прочее (др. студии)',               vals:[0, 0, 10500, 10500, 42160, 63160.0]},
     ],
   },
+  dec: {cols:['30 ноя–6 дек','Итого декабрь'], rows:[{"name":"Абонементы на групповые занятия","vals":[331044,331044]},{"name":"Разовые","vals":[67700,57100]},{"name":"Фитмост","vals":[0,0]},{"name":"Абонементы индивидуальные","vals":[24000,24000]},{"name":"Абонементы майсор и разовые","vals":[46500,46500]},{"name":"Аренда","vals":[15000,9000]},{"name":"Мероприятия","vals":[0,0]},{"name":"Модификаторы","vals":[32435,0]},{"name":"Товары","vals":[26561.25,26561.25]},{"name":"Подарочный сертификат","vals":[6000,6000]},{"name":"ОНЛАЙН","vals":[-8000,-8000]},{"name":"Прочее (др. студии)","vals":[6000,6000]},{"name":"Архивные абонементы","vals":[18240,0]}]},
 };
 
 function renderCatsTable(prefix) {
   const data = CATS_WEEKLY[prefix];
-  const tbodyId = prefix === 'apr' ? 'aCatsTableBody' : prefix === 'may' ? 'mayCatsTableBody' : prefix === 'jun' ? 'junCatsTableBody' : prefix === 'jul' ? 'julCatsTableBody' : prefix === 'aug' ? 'augCatsTableBody' : prefix === 'nov' ? 'novCatsTableBody' : prefix === 'oct' ? 'octCatsTableBody' : prefix === 'sep' ? 'sepCatsTableBody' : 'mCatsTableBody';
+  const tbodyId = prefix === 'apr' ? 'aCatsTableBody' : prefix === 'may' ? 'mayCatsTableBody' : prefix === 'jun' ? 'junCatsTableBody' : prefix === 'jul' ? 'julCatsTableBody' : prefix === 'aug' ? 'augCatsTableBody' : prefix === 'dec' ? 'decCatsTableBody':prefix === 'nov' ? 'novCatsTableBody' : prefix === 'oct' ? 'octCatsTableBody' : prefix === 'sep' ? 'sepCatsTableBody' : 'mCatsTableBody';
   const tbody = document.getElementById(tbodyId);
   if (!tbody) return;
   tbody.innerHTML = '';
@@ -3113,7 +3286,7 @@ function showSection(name,btn){
   const pane=document.querySelector('.mpane.active');
   pane.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.sbtn').forEach(b=>b.classList.remove('active'));
-  const pfx=pane.id==='month-mar'?'mar':pane.id==='month-may'?'may':pane.id==='month-jun'?'jun':pane.id==='month-jul'?'jul':pane.id==='month-aug'?'aug':pane.id==='month-sep'?'sep':pane.id==='month-nov'?'nov':pane.id==='month-oct'?'oct':'apr';
+  const pfx=pane.id==='month-mar'?'mar':pane.id==='month-may'?'may':pane.id==='month-jun'?'jun':pane.id==='month-jul'?'jul':pane.id==='month-aug'?'aug':pane.id==='month-sep'?'sep':pane.id==='month-dec'?'dec':pane.id==='month-nov'?'nov':pane.id==='month-oct'?'oct':'apr';
   const target=pane.querySelector('#'+pfx+'-sec-'+name);
   if(target) target.classList.add('active');
   if(btn) btn.classList.add('active');
@@ -3126,7 +3299,7 @@ function showMonth(id,btn){
   btn.classList.add('active');
   // Badge is always 2026 — no month label
   // badge stays '2026'
-  if(!_rendered[id]&&(id==='mar'||id==='apr'||id==='may'||id==='jun'||id==='jul'||id==='aug'||id==='sep'||id==='oct'||id==='nov')){renderMonth(id);_rendered[id]=true;setTimeout(()=>window.dispatchEvent(new Event('resize')),50);}
+  if(!_rendered[id]&&(id==='mar'||id==='apr'||id==='may'||id==='jun'||id==='jul'||id==='aug'||id==='sep'||id==='oct'||id==='nov'||id==='dec')){renderMonth(id);_rendered[id]=true;setTimeout(()=>window.dispatchEvent(new Event('resize')),50);}
 }
 
 // ── РЕНДЕРИНГ ─────────────────────────────────
@@ -3136,7 +3309,8 @@ function renderMonth(prefix){
   const isJun=prefix==='jun';
   const isJul=prefix==='jul';
   const isAug=prefix==='aug';
-  const isNov=prefix==='nov';
+  const isDec=prefix==='dec';
+  const isNov=prefix==='nov'||isDec;
   const isOct=prefix==='oct'||isNov;
   const isSep=prefix==='sep'||isOct;
   const W={
@@ -3158,17 +3332,18 @@ function renderMonth(prefix){
     const junIdx0=WEEKS.isJune?WEEKS.isJune.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
     const julIdx0=WEEKS.isJuly?WEEKS.isJuly.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
     const augIdx0=WEEKS.isAugust?WEEKS.isAugust.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
-    const sepIdx0=(isNov?WEEKS.isNovember:isOct?WEEKS.isOctober:WEEKS.isSeptember)?(isNov?WEEKS.isNovember:isOct?WEEKS.isOctober:WEEKS.isSeptember).map((m,i)=>m?i:-1).filter(i=>i>=0):[];
+    const sepIdx0=(isDec?WEEKS.isDecember:isNov?WEEKS.isNovember:isOct?WEEKS.isOctober:WEEKS.isSeptember)?(isDec?WEEKS.isDecember:isNov?WEEKS.isNovember:isOct?WEEKS.isOctober:WEEKS.isSeptember).map((m,i)=>m?i:-1).filter(i=>i>=0):[];
     const lastAprI=aprIdx0.length>0?aprIdx0[aprIdx0.length-1]:null;
     const lastJunI=junIdx0.length>0?junIdx0[junIdx0.length-1]:null;
     const julOnlyIdx=WEEKS.isJuly?WEEKS.isJuly.map((m,i)=>(m&&!(WEEKS.isAugust&&WEEKS.isAugust[i]))?i:-1).filter(i=>i>=0):[];
     const lastJulI=julOnlyIdx.length>0?julOnlyIdx[julOnlyIdx.length-1]:null;
-    const _prevSepI=(isNov?WEEKS.isOctober:WEEKS.isSeptember)?(isNov?WEEKS.isOctober:WEEKS.isSeptember).map((m,i)=>m?i:-1).filter(i=>i>=0):[];
+    const _prevSepI=(isDec?WEEKS.isNovember:isNov?WEEKS.isOctober:WEEKS.isSeptember)?(isDec?WEEKS.isNovember:isNov?WEEKS.isOctober:WEEKS.isSeptember).map((m,i)=>m?i:-1).filter(i=>i>=0):[];
     const lastAugI=isOct?(_prevSepI.length>0?_prevSepI[_prevSepI.length-1]:null):(augIdx0.length>0?augIdx0[augIdx0.length-1]:null);
     const curMonthIdx=isMar?marchIdx:isMay?mayIdx0:isJun?junIdx0:isJul?julIdx0:isAug?augIdx0:isSep?sepIdx0:aprIdx0;
-    const official=isMar?null:isMay?(MONTHLY.may||null):isJun?(MONTHLY.jun||null):isJul?(MONTHLY.jul||null):isAug?(MONTHLY.aug||null):isSep?((isNov?MONTHLY.nov:isOct?MONTHLY.oct:MONTHLY.sep)||null):(MONTHLY.apr||null);
-    const totalAll=official?official.total:curMonthIdx.reduce((s,i)=>s+W.total[i],0);
-    const abonAll=official?official.abon:curMonthIdx.reduce((s,i)=>s+W.abon[i],0);
+    const official=isMar?null:isMay?(MONTHLY.may||null):isJun?(MONTHLY.jun||null):isJul?(MONTHLY.jul||null):isAug?(MONTHLY.aug||null):isSep?((isDec?MONTHLY.dec:isNov?MONTHLY.nov:isOct?MONTHLY.oct:MONTHLY.sep)||null):(MONTHLY.apr||null);
+    const outsideMonth = isDec && curMonthIdx.includes(W.labels.indexOf('30 ноя–6 дек')) ? 67275 : 0;
+    const totalAll=official?official.total:curMonthIdx.reduce((s,i)=>s+W.total[i],0)-outsideMonth;
+    const abonAll=official?official.abon:curMonthIdx.reduce((s,i)=>s+W.abon[i],0)-outsideMonth;
     const tovarAll=official?official.tovar:curMonthIdx.reduce((s,i)=>s+W.tovar[i],0);
     const curWeeks=curMonthIdx.length||1;
     const avgWeek=official?Math.round(official.total/curWeeks):Math.round(totalAll/curWeeks);
@@ -3176,7 +3351,7 @@ function renderMonth(prefix){
     const bestLocal=totals.indexOf(Math.max(...totals));
     const bestIdx=curMonthIdx[bestLocal];
 
-    const pfx=prefix==='mar'?'ms':prefix==='may'?'mys':prefix==='jun'?'jus':prefix==='jul'?'juls':prefix==='aug'?'augs':prefix==='nov'?'novs':prefix==='oct'?'octs':prefix==='sep'?'seps':'as';
+    const pfx=prefix==='mar'?'ms':prefix==='may'?'mys':prefix==='jun'?'jus':prefix==='jul'?'juls':prefix==='aug'?'augs':prefix==='dec'?'decs':prefix==='nov'?'novs':prefix==='oct'?'octs':prefix==='sep'?'seps':'as';
     const safeSet=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
     safeSet(pfx+'-total',fmtK(totalAll));
     safeSet(pfx+'-abon', fmtK(abonAll));
@@ -3198,7 +3373,7 @@ function renderMonth(prefix){
     }else{planEl.textContent='—';planSubEl.textContent='нет данных';}
 
     // Таблица: % плана и накопление — для всех недель где есть план
-    const tb=document.getElementById(prefix==='mar'?'mWeekTable':prefix==='may'?'myWeekTable':prefix==='jun'?'juWeekTable':prefix==='jul'?'julWeekTable':prefix==='aug'?'augWeekTable':prefix==='nov'?'novWeekTable':prefix==='oct'?'octWeekTable':prefix==='sep'?'sepWeekTable':'aWeekTable');
+    const tb=document.getElementById(prefix==='mar'?'mWeekTable':prefix==='may'?'myWeekTable':prefix==='jun'?'juWeekTable':prefix==='jul'?'julWeekTable':prefix==='aug'?'augWeekTable':prefix==='dec'?'decWeekTable':prefix==='nov'?'novWeekTable':prefix==='oct'?'octWeekTable':prefix==='sep'?'sepWeekTable':'aWeekTable');
     const tableRows=isMar?marchIdx:isMay?(lastAprI!==null?[lastAprI,...mayIdx0]:mayIdx0):isJun?junIdx0:isJul?(lastJunI!==null?[lastJunI,...julIdx0]:julIdx0):isAug?(lastJulI!==null?[lastJulI,...augIdx0]:augIdx0):isSep?(lastAugI!==null?[lastAugI,...sepIdx0]:sepIdx0):aprIdx0;
     const rows=tableRows;
     let cumul=0; let cumulPlanSum=0;
@@ -3230,13 +3405,13 @@ function renderMonth(prefix){
     });
     const tf=document.createElement('tr');tf.className='tfoot';
     const salesVisRows=isMay?mayIdx0:isJun?junIdx0:isJul?julIdx0:isAug?augIdx0:isSep?sepIdx0:rows;
-    const visTotal=salesVisRows.reduce((s,i)=>s+W.visits[i],0);
-    tf.innerHTML=`<td>Итого${isMay?' (май)':isJun?' (июнь)':isJul?' (июль)':isAug?' (август)':isSep?(isNov?' (ноябрь)':isOct?' (октябрь)':' (сентябрь)'):''}</td><td class="r">${fmt(abonAll)}</td><td class="r">${fmt(tovarAll)}</td>
+    const visTotal=salesVisRows.reduce((s,i)=>s+W.visits[i],0)-(outsideMonth?31:0);
+    tf.innerHTML=`<td>Итого${isMay?' (май)':isJun?' (июнь)':isJul?' (июль)':isAug?' (август)':isSep?(isDec?' (декабрь)':isNov?' (ноябрь)':isOct?' (октябрь)':' (сентябрь)'):''}</td><td class="r">${fmt(abonAll)}</td><td class="r">${fmt(tovarAll)}</td>
       <td class="r">${fmt(totalAll)}</td><td class="r">—</td><td class="r">—</td><td class="r">${fmtN(visTotal)}</td>`;
     tb.appendChild(tf);
 
     // [FIX 3] График с линией плана
-    const P=prefix==='mar'?'Mar':prefix==='may'?'May':prefix==='jun'?'Jun':prefix==='jul'?'Jul':prefix==='aug'?'Aug':prefix==='nov'?'Nov':prefix==='oct'?'Oct':prefix==='sep'?'Sep':'Apr';
+    const P=prefix==='mar'?'Mar':prefix==='may'?'May':prefix==='jun'?'Jun':prefix==='jul'?'Jul':prefix==='aug'?'Aug':prefix==='dec'?'Dec':prefix==='nov'?'Nov':prefix==='oct'?'Oct':prefix==='sep'?'Sep':'Apr';
     // Для мая показываем последнюю неделю апреля + все недели мая; для июня — только июнь
     const chIdxs=isMay?(lastAprI!==null?[lastAprI,...mayIdx0]:mayIdx0):isJun?junIdx0:isJul?(lastJunI!==null?[lastJunI,...julIdx0]:julIdx0):isAug?(lastJulI!==null?[lastJulI,...augIdx0]:augIdx0):isSep?(lastAugI!==null?[lastAugI,...sepIdx0]:sepIdx0):null;
     const chLabels=chIdxs?chIdxs.map(i=>W.labels[i]):W.labels;
@@ -3333,7 +3508,7 @@ function renderMonth(prefix){
       stackChart('chart'+P+'TovarCats',C.labels,C.tovar,true);
     } else {
       // Для мая/июня/июля/августа/сентября — отдельная структура с данными по неделям
-      const monthTime=isMay?CATS_MAY_TIME:isJul?CATS_JUL_TIME:isAug?CATS_AUG_TIME:isSep?(isNov?CATS_NOV_TIME:isOct?CATS_OCT_TIME:CATS_SEP_TIME):CATS_JUN_TIME;
+      const monthTime=isMay?CATS_MAY_TIME:isJul?CATS_JUL_TIME:isAug?CATS_AUG_TIME:isSep?(isDec?CATS_DEC_TIME:isNov?CATS_NOV_TIME:isOct?CATS_OCT_TIME:CATS_SEP_TIME):CATS_JUN_TIME;
       const timeLabels=monthTime.labels;
       const abonTime={morn:monthTime.abon.morn,eve:monthTime.abon.eve,wknd:monthTime.abon.wknd};
       const tovarTime={morn:monthTime.tovar.morn,eve:monthTime.tovar.eve,wknd:monthTime.tovar.wknd};
@@ -3369,9 +3544,9 @@ function renderMonth(prefix){
     const junIdxV=WEEKS.isJune?WEEKS.isJune.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
     const julIdxV=WEEKS.isJuly?WEEKS.isJuly.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
     const augIdxV=WEEKS.isAugust?WEEKS.isAugust.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
-    const sepIdxV=(isNov?WEEKS.isNovember:isOct?WEEKS.isOctober:WEEKS.isSeptember)?(isNov?WEEKS.isNovember:isOct?WEEKS.isOctober:WEEKS.isSeptember).map((m,i)=>m?i:-1).filter(i=>i>=0):[];
+    const sepIdxV=(isDec?WEEKS.isDecember:isNov?WEEKS.isNovember:isOct?WEEKS.isOctober:WEEKS.isSeptember)?(isDec?WEEKS.isDecember:isNov?WEEKS.isNovember:isOct?WEEKS.isOctober:WEEKS.isSeptember).map((m,i)=>m?i:-1).filter(i=>i>=0):[];
     const curIdx=isMar?marchIdx[marchIdx.length-1]:isMay?mayIdxV[mayIdxV.length-1]:isJun?(junIdxV.length>0?junIdxV[junIdxV.length-1]:0):isJul?(julIdxV.length>0?julIdxV[julIdxV.length-1]:0):isAug?(augIdxV.length>0?augIdxV[augIdxV.length-1]:0):isSep?(sepIdxV.length>0?sepIdxV[sepIdxV.length-1]:0):aprIdx[aprIdx.length-1];
-    const pfx=prefix==='mar'?'mv':prefix==='may'?'myv':prefix==='jun'?'juv':prefix==='jul'?'julv':prefix==='aug'?'augv':prefix==='nov'?'novv':prefix==='oct'?'octv':prefix==='sep'?'sepv':'av';
+    const pfx=prefix==='mar'?'mv':prefix==='may'?'myv':prefix==='jun'?'juv':prefix==='jul'?'julv':prefix==='aug'?'augv':prefix==='dec'?'decv':prefix==='nov'?'novv':prefix==='oct'?'octv':prefix==='sep'?'sepv':'av';
     const safeSetV=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
     // Суммарные посещения за месяц
     const aprIdx2=aprIdx;
@@ -3382,8 +3557,9 @@ function renderMonth(prefix){
     const officialFirst={apr:135,mar:null,may:null,jun:null,jul:null,aug:null,sep:null};
     const ov=isMar?officialVisits.mar:isMay?officialVisits.may:isJun?officialVisits.jun:isJul?officialVisits.jul:isAug?officialVisits.aug:isSep?officialVisits.sep:officialVisits.apr;
     const of=isMar?officialFirst.mar:isMay?officialFirst.may:isJun?officialFirst.jun:isJul?officialFirst.jul:isAug?officialFirst.aug:isSep?officialFirst.sep:officialFirst.apr;
-    const totalVisits=ov||monthIdxs.reduce((s,i)=>s+W.visits[i],0);
-    const totalFirst=of||monthIdxs.reduce((s,i)=>s+W.first[i],0);
+    const hasTransition = isDec && monthIdxs.includes(W.labels.indexOf('30 ноя–6 дек'));
+    const totalVisits=ov||monthIdxs.reduce((s,i)=>s+W.visits[i],0)-(hasTransition?31:0);
+    const totalFirst=of||monthIdxs.reduce((s,i)=>s+W.first[i],0)-(hasTransition?4:0);
     safeSetV(pfx+'-total', fmtN(totalVisits));
     safeSetV(pfx+'-first-month', fmtN(totalFirst));
     safeSetV(pfx+'-cur',   fmtN(W.visits[curIdx]));
@@ -3414,8 +3590,8 @@ function renderMonth(prefix){
       safeSetV(pfx+'-first-sold',fmtN(augConvTot));
       safeSetV(pfx+'-conv',augConvP>0?augConvP+'%':'—');
     } else if(isSep){
-      const sepConvTot=sepIdxV.reduce((s,i)=>s+(TRIAL.conversion[i]||0),0);
-      const sepTrialTot=sepIdxV.reduce((s,i)=>s+(TRIAL.trial[i]||0),0);
+      const sepConvTot=sepIdxV.reduce((s,i)=>s+(TRIAL.conversion[i]||0),0)-(hasTransition?2:0);
+      const sepTrialTot=sepIdxV.reduce((s,i)=>s+(TRIAL.trial[i]||0),0)-(hasTransition?4:0);
       const sepConvP=sepTrialTot>0?Math.round(sepConvTot/sepTrialTot*100):0;
       safeSetV(pfx+'-first-sold',fmtN(sepConvTot));
       safeSetV(pfx+'-conv',sepConvP>0?sepConvP+'%':'—');
@@ -3431,7 +3607,7 @@ function renderMonth(prefix){
     }
 
     // Построение через общий билдер (поддерживает переключение)
-    const P=prefix==='mar'?'Mar':prefix==='may'?'May':prefix==='jun'?'Jun':prefix==='jul'?'Jul':prefix==='aug'?'Aug':prefix==='nov'?'Nov':prefix==='oct'?'Oct':prefix==='sep'?'Sep':'Apr';
+    const P=prefix==='mar'?'Mar':prefix==='may'?'May':prefix==='jun'?'Jun':prefix==='jul'?'Jul':prefix==='aug'?'Aug':prefix==='dec'?'Dec':prefix==='nov'?'Nov':prefix==='oct'?'Oct':prefix==='sep'?'Sep':'Apr';
     const lastAprIdxV2=aprIdx.length>0?aprIdx[aprIdx.length-1]:null;
     const lastJunIdxV=junIdxV.length>0?junIdxV[junIdxV.length-1]:null;
     const julOnlyIdxV=WEEKS.isJuly?WEEKS.isJuly.map((m,i)=>(m&&!(WEEKS.isAugust&&WEEKS.isAugust[i]))?i:-1).filter(i=>i>=0):[];
@@ -3440,9 +3616,9 @@ function renderMonth(prefix){
     _visitCharts[prefix]=buildVisitWeeksChart('chart'+P+'Visits',isMar,visIdxFilter);
 
     // Таблица посещений
-    const tb=document.getElementById(prefix==='mar'?'mVisitTable':prefix==='may'?'myVisitTable':prefix==='jun'?'juVisitTable':prefix==='jul'?'julVisitTable':prefix==='aug'?'augVisitTable':prefix==='nov'?'novVisitTable':prefix==='oct'?'octVisitTable':prefix==='sep'?'sepVisitTable':'aVisitTable');
+    const tb=document.getElementById(prefix==='mar'?'mVisitTable':prefix==='may'?'myVisitTable':prefix==='jun'?'juVisitTable':prefix==='jul'?'julVisitTable':prefix==='aug'?'augVisitTable':prefix==='dec'?'decVisitTable':prefix==='nov'?'novVisitTable':prefix==='oct'?'octVisitTable':prefix==='sep'?'sepVisitTable':'aVisitTable');
     const lastAprIdxV=aprIdx.length>0?aprIdx[aprIdx.length-1]:null;
-    const visRows=isMar?marchIdx:isMay?(lastAprIdxV!==null?[lastAprIdxV,...mayIdxV]:mayIdxV):isJun?junIdxV:isJul?(lastJunIdxV!==null?[lastJunIdxV,...julIdxV]:julIdxV):isAug?(lastJulIdxV!==null?[lastJulIdxV,...augIdxV]:augIdxV):isSep?(isOct?(_pv=>_pv.length>0?[_pv[_pv.length-1],...sepIdxV]:sepIdxV)(((isNov?WEEKS.isOctober:WEEKS.isSeptember)||[]).map((m,i)=>m?i:-1).filter(i=>i>=0)):(augIdxV.length>0?[...augIdxV,...sepIdxV]:sepIdxV)):aprIdx;
+    const visRows=isMar?marchIdx:isMay?(lastAprIdxV!==null?[lastAprIdxV,...mayIdxV]:mayIdxV):isJun?junIdxV:isJul?(lastJunIdxV!==null?[lastJunIdxV,...julIdxV]:julIdxV):isAug?(lastJulIdxV!==null?[lastJulIdxV,...augIdxV]:augIdxV):isSep?(isOct?(_pv=>_pv.length>0?[_pv[_pv.length-1],...sepIdxV]:sepIdxV)(((isDec?WEEKS.isNovember:isNov?WEEKS.isOctober:WEEKS.isSeptember)||[]).map((m,i)=>m?i:-1).filter(i=>i>=0)):(augIdxV.length>0?[...augIdxV,...sepIdxV]:sepIdxV)):aprIdx;
     const rows=visRows;
     rows.forEach((i,li)=>{
       const tr=document.createElement('tr');
@@ -3469,17 +3645,17 @@ function renderMonth(prefix){
     const junIdxC=WEEKS.isJune?WEEKS.isJune.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
     const julIdxC=WEEKS.isJuly?WEEKS.isJuly.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
     const augIdxC=WEEKS.isAugust?WEEKS.isAugust.map((m,i)=>m?i:-1).filter(i=>i>=0):[];
-    const sepIdxC=(isNov?WEEKS.isNovember:isOct?WEEKS.isOctober:WEEKS.isSeptember)?(isNov?WEEKS.isNovember:isOct?WEEKS.isOctober:WEEKS.isSeptember).map((m,i)=>m?i:-1).filter(i=>i>=0):[];
+    const sepIdxC=(isDec?WEEKS.isDecember:isNov?WEEKS.isNovember:isOct?WEEKS.isOctober:WEEKS.isSeptember)?(isDec?WEEKS.isDecember:isNov?WEEKS.isNovember:isOct?WEEKS.isOctober:WEEKS.isSeptember).map((m,i)=>m?i:-1).filter(i=>i>=0):[];
     const curIdx=isMar?marchIdx[marchIdx.length-1]:isMay?mayIdxC[mayIdxC.length-1]:isJun?(junIdxC.length>0?junIdxC[junIdxC.length-1]:0):isJul?(julIdxC.length>0?julIdxC[julIdxC.length-1]:0):isAug?(augIdxC.length>0?augIdxC[augIdxC.length-1]:0):isSep?(sepIdxC.length>0?sepIdxC[sepIdxC.length-1]:0):aprIdx[aprIdx.length-1];
     const convPct=T.conversion.map((c,i)=>T.trial[i]>0?Math.round(c/T.trial[i]*100):null);
     const marConvPct=convPct.filter((_,i)=>T.isMarch[i]).filter(v=>v!=null);
     const avgConv=Math.round(marConvPct.reduce((s,v)=>s+v,0)/marConvPct.length);
-    const pfx=prefix==='mar'?'mtr':prefix==='may'?'mytr':prefix==='jun'?'jutr':prefix==='jul'?'jultr':prefix==='aug'?'augtr':prefix==='nov'?'novtr':prefix==='oct'?'octtr':prefix==='sep'?'septr':'atr';
+    const pfx=prefix==='mar'?'mtr':prefix==='may'?'mytr':prefix==='jun'?'jutr':prefix==='jul'?'jultr':prefix==='aug'?'augtr':prefix==='dec'?'dectr':prefix==='nov'?'novtr':prefix==='oct'?'octtr':prefix==='sep'?'septr':'atr';
     const trialEl=document.getElementById(pfx+'-trial');if(trialEl)trialEl.textContent=fmtN(T.trial[curIdx]);
     const convEl=document.getElementById(pfx+'-conv');if(convEl)convEl.textContent=convPct[curIdx]!=null?convPct[curIdx]+'%':'—';
     const avgEl=document.getElementById(pfx+'-avg');if(avgEl)avgEl.textContent=avgConv+'%';
 
-    const P=prefix==='mar'?'Mar':prefix==='may'?'May':prefix==='jun'?'Jun':prefix==='jul'?'Jul':prefix==='aug'?'Aug':prefix==='nov'?'Nov':prefix==='oct'?'Oct':prefix==='sep'?'Sep':'Apr';
+    const P=prefix==='mar'?'Mar':prefix==='may'?'May':prefix==='jun'?'Jun':prefix==='jul'?'Jul':prefix==='aug'?'Aug':prefix==='dec'?'Dec':prefix==='nov'?'Nov':prefix==='oct'?'Oct':prefix==='sep'?'Sep':'Apr';
     const trialRest=T.trial.map((v,i)=>v-(T.conversion[i]||0));
     const _wS=Math.max(0,T.labels.length-WEEKS_WINDOW);
     const TW={labels:T.labels.slice(_wS),conversion:T.conversion.slice(_wS),trial:T.trial.slice(_wS),isMarch:T.isMarch.slice(_wS)};
@@ -3507,15 +3683,15 @@ function renderMonth(prefix){
           y:{stacked:true,grid:{color:'rgba(92,105,55,.07)'},title:{display:true,text:'Пробных, шт.'}},
           y1:{position:'right',grid:{display:false},title:{display:true,text:'Конверсия, %'},ticks:{callback:v=>v+'%'}}}}
     });
-    {const _tp=isJun?TRIAL_PIE_JUN:isAug?TRIAL_PIE_AUG:isSep?(isNov?TRIAL_PIE_NOV:isOct?TRIAL_PIE_OCT:TRIAL_PIE_SEP):TRIAL_PIE;
+    {const _tp=isJun?TRIAL_PIE_JUN:isAug?TRIAL_PIE_AUG:isSep?(isDec?TRIAL_PIE_DEC:isNov?TRIAL_PIE_NOV:isOct?TRIAL_PIE_OCT:TRIAL_PIE_SEP):TRIAL_PIE;
     new Chart(document.getElementById('chart'+P+'TrialPie'),{type:'doughnut',
       data:{labels:_tp.labels,datasets:[{data:_tp.conversions,backgroundColor:_tp.colors,borderWidth:2}]},
       options:{responsive:true,maintainAspectRatio:false,plugins:{datalabels:{color:'white',font:{weight:'700',size:12},formatter:v=>v},legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.label+': '+ctx.raw+' конв., '+fmt(_tp.revenue[ctx.dataIndex])}}}}
     });
-    const leg1=document.getElementById(prefix==='mar'?'mTrialPieLegend':prefix==='may'?'myTrialPieLegend':prefix==='jun'?'juTrialPieLegend':prefix==='jul'?'julTrialPieLegend':prefix==='aug'?'augTrialPieLegend':prefix==='nov'?'novTrialPieLegend':prefix==='oct'?'octTrialPieLegend':prefix==='sep'?'sepTrialPieLegend':'aTrialPieLegend');
+    const leg1=document.getElementById(prefix==='mar'?'mTrialPieLegend':prefix==='may'?'myTrialPieLegend':prefix==='jun'?'juTrialPieLegend':prefix==='jul'?'julTrialPieLegend':prefix==='aug'?'augTrialPieLegend':prefix==='dec'?'decTrialPieLegend':prefix==='nov'?'novTrialPieLegend':prefix==='oct'?'octTrialPieLegend':prefix==='sep'?'sepTrialPieLegend':'aTrialPieLegend');
     if(leg1)_tp.labels.forEach((lbl,i)=>{leg1.innerHTML+=`<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><div style="width:10px;height:10px;border-radius:2px;background:${_tp.colors[i]};flex-shrink:0"></div><span><b>${lbl}</b> — ${_tp.conversions[i]} конв., ${fmt(_tp.revenue[i])}</span></div>`;});
     }
-    {const _tp2=isJun?TRIAL_PIE2_JUN:isJul?TRIAL_PIE2_JUL:isAug?TRIAL_PIE2_AUG:isSep?(isNov?TRIAL_PIE2_NOV:isOct?TRIAL_PIE2_OCT:TRIAL_PIE2_SEP):TRIAL_PIE2;
+    {const _tp2=isJun?TRIAL_PIE2_JUN:isJul?TRIAL_PIE2_JUL:isAug?TRIAL_PIE2_AUG:isSep?(isDec?TRIAL_PIE2_DEC:isNov?TRIAL_PIE2_NOV:isOct?TRIAL_PIE2_OCT:TRIAL_PIE2_SEP):TRIAL_PIE2;
     new Chart(document.getElementById('chart'+P+'TrialPie2'),{type:'doughnut',
       data:{labels:_tp2.labels,datasets:[{data:_tp2.qty,backgroundColor:_tp2.colors,borderWidth:2}]},
       plugins:[{id:'outlabel',afterDraw(chart){
@@ -3572,7 +3748,7 @@ function renderMonth(prefix){
 
   // ── 5. АДМИНИСТРАТОРЫ ──
   (function(){
-    const latestWeek=isMay?MAY_ADMIN_WEEKS[MAY_ADMIN_WEEKS.length-1]:isJun?(JUN_ADMIN_WEEKS.length>0?JUN_ADMIN_WEEKS[JUN_ADMIN_WEEKS.length-1]:null):isJul?(JUL_ADMIN_WEEKS.length>0?JUL_ADMIN_WEEKS[JUL_ADMIN_WEEKS.length-1]:null):isAug?(AUG_ADMIN_WEEKS.length>0?AUG_ADMIN_WEEKS[AUG_ADMIN_WEEKS.length-1]:null):isSep?((isNov?NOV_ADMIN_WEEKS:isOct?OCT_ADMIN_WEEKS:SEP_ADMIN_WEEKS).length>0?(isNov?NOV_ADMIN_WEEKS:isOct?OCT_ADMIN_WEEKS:SEP_ADMIN_WEEKS)[(isNov?NOV_ADMIN_WEEKS:isOct?OCT_ADMIN_WEEKS:SEP_ADMIN_WEEKS).length-1]:null):'27 апр–3 мая';
+    const latestWeek=isMay?MAY_ADMIN_WEEKS[MAY_ADMIN_WEEKS.length-1]:isJun?(JUN_ADMIN_WEEKS.length>0?JUN_ADMIN_WEEKS[JUN_ADMIN_WEEKS.length-1]:null):isJul?(JUL_ADMIN_WEEKS.length>0?JUL_ADMIN_WEEKS[JUL_ADMIN_WEEKS.length-1]:null):isAug?(AUG_ADMIN_WEEKS.length>0?AUG_ADMIN_WEEKS[AUG_ADMIN_WEEKS.length-1]:null):isSep?((isDec?DEC_ADMIN_WEEKS:isNov?NOV_ADMIN_WEEKS:isOct?OCT_ADMIN_WEEKS:SEP_ADMIN_WEEKS).length>0?(isDec?DEC_ADMIN_WEEKS:isNov?NOV_ADMIN_WEEKS:isOct?OCT_ADMIN_WEEKS:SEP_ADMIN_WEEKS)[(isDec?DEC_ADMIN_WEEKS:isNov?NOV_ADMIN_WEEKS:isOct?OCT_ADMIN_WEEKS:SEP_ADMIN_WEEKS).length-1]:null):'27 апр–3 мая';
     const cur=prepAdmins(latestWeek?ADMINS_WEEKLY[latestWeek]||[]:[]);
     const totalAbon=cur.reduce((s,a)=>s+a.abon,0);
     const totalTovar=cur.reduce((s,a)=>s+a.tovar,0);
@@ -3580,7 +3756,7 @@ function renderMonth(prefix){
     const totalNew=cur.reduce((s,a)=>s+a.newQty,0);
     const totalNewR=cur.reduce((s,a)=>s+a.newRub,0);
     const leader=cur.filter(a=>a.shifts>0).sort((p,q)=>q.perShift-p.perShift)[0];
-    const pfx=prefix==='mar'?'ma':prefix==='may'?'mya':prefix==='jun'?'jua':prefix==='jul'?'jula':prefix==='aug'?'auga':prefix==='nov'?'nova':prefix==='oct'?'octa':prefix==='sep'?'sepa':'aa';
+    const pfx=prefix==='mar'?'ma':prefix==='may'?'mya':prefix==='jun'?'jua':prefix==='jul'?'jula':prefix==='aug'?'auga':prefix==='dec'?'deca':prefix==='nov'?'nova':prefix==='oct'?'octa':prefix==='sep'?'sepa':'aa';
     const safeSetA=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
     safeSetA(pfx+'-total',cur.length?fmtK(totalAll):'—');
     safeSetA(pfx+'-abon',cur.length?fmtK(totalAbon):'—');
@@ -3589,7 +3765,7 @@ function renderMonth(prefix){
     safeSetA(pfx+'-avg',cur.length&&totalShiftsAll?fmtK(Math.round(totalAll/totalShiftsAll)):'—');
     if(leader){safeSetA(pfx+'-leader',leader.name);safeSetA(pfx+'-leader-val',fmt(leader.perShift)+' / смену');}
     safeSetA(pfx+'-new',totalNew+' чел.');safeSetA(pfx+'-new-rub',fmt(totalNewR));
-    if(prefix==='apr'||prefix==='may'||prefix==='jun'||prefix==='jul'||prefix==='aug'||prefix==='sep'||prefix==='oct'||prefix==='nov'){const avgNew=totalNew>0?Math.round(totalNewR/totalNew):0;const el=document.getElementById(pfx+'-new-avg');if(el)el.textContent=avgNew>0?fmtK(avgNew):'—';}
+    if(prefix==='apr'||prefix==='may'||prefix==='jun'||prefix==='jul'||prefix==='aug'||prefix==='sep'||prefix==='oct'||prefix==='nov'||prefix==='dec'){const avgNew=totalNew>0?Math.round(totalNewR/totalNew):0;const el=document.getElementById(pfx+'-new-avg');if(el)el.textContent=avgNew>0?fmtK(avgNew):'—';}
   })();
 
   // ── Функция рендера детализации по выбранной неделе ──
@@ -3597,10 +3773,10 @@ function renderMonth(prefix){
 
   function renderAdminWeek(weekKey){
     // Обновить метку
-    const lbl=document.getElementById(prefix==='may'?'mayAdminWeekLabel':prefix==='jun'?'junAdminWeekLabel':prefix==='jul'?'julAdminWeekLabel':prefix==='aug'?'augAdminWeekLabel':prefix==='nov'?'novAdminWeekLabel':prefix==='oct'?'octAdminWeekLabel':prefix==='sep'?'sepAdminWeekLabel':'adminWeekLabel');
-    if(lbl) lbl.textContent=(weekKey==='total'||weekKey==='Итог июня'||weekKey==='Итог июля'||weekKey==='Итог августа'||(weekKey==='Итог сентября'||weekKey==='Итог октября'||weekKey==='Итог ноября'))?(isMay?'Итог мая':isJun?'Итог июня':isJul?'Итог июля':isAug?'Итог августа':isSep?(isNov?'Итог ноября':isOct?'Итог октября':'Итог сентября'):'Итог апреля'):weekKey;
-    const chartLbl=document.getElementById(prefix==='may'?'mayAdminChartLabel':prefix==='jun'?'junAdminChartLabel':prefix==='jul'?'julAdminChartLabel':prefix==='aug'?'augAdminChartLabel':prefix==='nov'?'novAdminChartLabel':prefix==='oct'?'octAdminChartLabel':prefix==='sep'?'sepAdminChartLabel':'adminChartLabel');
-    if(chartLbl) chartLbl.textContent=(weekKey==='total'||weekKey==='Итог июня'||weekKey==='Итог июля'||weekKey==='Итог августа'||(weekKey==='Итог сентября'||weekKey==='Итог октября'||weekKey==='Итог ноября'))?(isMay?'Итог мая':isJun?'Итог июня':isJul?'Итог июля':isAug?'Итог августа':isSep?(isNov?'Итог ноября':isOct?'Итог октября':'Итог сентября'):'Итог апреля'):weekKey;
+    const lbl=document.getElementById(prefix==='may'?'mayAdminWeekLabel':prefix==='jun'?'junAdminWeekLabel':prefix==='jul'?'julAdminWeekLabel':prefix==='aug'?'augAdminWeekLabel':prefix==='dec'?'decAdminWeekLabel':prefix==='nov'?'novAdminWeekLabel':prefix==='oct'?'octAdminWeekLabel':prefix==='sep'?'sepAdminWeekLabel':'adminWeekLabel');
+    if(lbl) lbl.textContent=(weekKey==='total'||weekKey==='Итог июня'||weekKey==='Итог июля'||weekKey==='Итог августа'||(weekKey==='Итог сентября'||weekKey==='Итог октября'||weekKey==='Итог ноября'||weekKey==='Итог декабря'))?(isMay?'Итог мая':isJun?'Итог июня':isJul?'Итог июля':isAug?'Итог августа':isSep?(isDec?'Итог декабря':isNov?'Итог ноября':isOct?'Итог октября':'Итог сентября'):'Итог апреля'):weekKey;
+    const chartLbl=document.getElementById(prefix==='may'?'mayAdminChartLabel':prefix==='jun'?'junAdminChartLabel':prefix==='jul'?'julAdminChartLabel':prefix==='aug'?'augAdminChartLabel':prefix==='dec'?'decAdminChartLabel':prefix==='nov'?'novAdminChartLabel':prefix==='oct'?'octAdminChartLabel':prefix==='sep'?'sepAdminChartLabel':'adminChartLabel');
+    if(chartLbl) chartLbl.textContent=(weekKey==='total'||weekKey==='Итог июня'||weekKey==='Итог июля'||weekKey==='Итог августа'||(weekKey==='Итог сентября'||weekKey==='Итог октября'||weekKey==='Итог ноября'||weekKey==='Итог декабря'))?(isMay?'Итог мая':isJun?'Итог июня':isJul?'Итог июля':isAug?'Итог августа':isSep?(isDec?'Итог декабря':isNov?'Итог ноября':isOct?'Итог октября':'Итог сентября'):'Итог апреля'):weekKey;
 
     // Собрать данные
     let admins, newbies, firstDay;
@@ -3695,9 +3871,9 @@ function renderMonth(prefix){
       const fdTotAug={trial:fdRowsAug.reduce((s,r)=>s+r.trial,0),soldQty:fdRowsAug.reduce((s,r)=>s+r.soldQty,0),soldRub:fdRowsAug.reduce((s,r)=>s+r.soldRub,0)};
       fdTotAug.conv=fdTotAug.trial>0?Math.round(fdTotAug.soldQty/fdTotAug.trial*100):0;
       firstDay={rows:fdRowsAug,total:fdTotAug};
-    } else if((weekKey==='Итог сентября'||weekKey==='Итог октября'||weekKey==='Итог ноября')){
+    } else if((weekKey==='Итог сентября'||weekKey==='Итог октября'||weekKey==='Итог ноября'||weekKey==='Итог декабря')){
       const sepAdmMap={};
-      (isNov?NOV_WEEKS_ACTUAL:isOct?OCT_WEEKS_ACTUAL:SEP_WEEKS_ACTUAL).forEach(k=>{(ADMINS_WEEKLY[k]||[]).forEach(a=>{
+      (isDec?DEC_WEEKS_ACTUAL:isNov?NOV_WEEKS_ACTUAL:isOct?OCT_WEEKS_ACTUAL:SEP_WEEKS_ACTUAL).forEach(k=>{(ADMINS_WEEKLY[k]||[]).forEach(a=>{
         if(!sepAdmMap[a.name])sepAdmMap[a.name]={name:a.name,abon:0,tovar:0,shifts:0,shifts_morn:0,shifts_eve:0,shifts_p:0,newQty:0,newRub:0,appQty:0};
         const m=sepAdmMap[a.name];
         m.abon+=a.abon;m.tovar+=a.tovar;m.shifts+=a.shifts||0;
@@ -3706,11 +3882,11 @@ function renderMonth(prefix){
       });});
       admins=prepAdmins(Object.values(sepAdmMap));
       const nMapSep={};
-      (isNov?NOV_WEEKS_ACTUAL:isOct?OCT_WEEKS_ACTUAL:SEP_WEEKS_ACTUAL).forEach(k=>{const nb=NEWBIES_WEEKLY[k];if(!nb)return;nb.labels.forEach((l,i)=>{if(!nMapSep[l])nMapSep[l]={qty:0,rev:0,color:nb.colors[i]};nMapSep[l].qty+=nb.qty[i];nMapSep[l].rev+=nb.revenue[i];});});
+      (isDec?DEC_WEEKS_ACTUAL:isNov?NOV_WEEKS_ACTUAL:isOct?OCT_WEEKS_ACTUAL:SEP_WEEKS_ACTUAL).forEach(k=>{const nb=NEWBIES_WEEKLY[k];if(!nb)return;nb.labels.forEach((l,i)=>{if(!nMapSep[l])nMapSep[l]={qty:0,rev:0,color:nb.colors[i]};nMapSep[l].qty+=nb.qty[i];nMapSep[l].rev+=nb.revenue[i];});});
       const nlSep=Object.keys(nMapSep);
       newbies={labels:nlSep,qty:nlSep.map(l=>nMapSep[l].qty),revenue:nlSep.map(l=>nMapSep[l].rev),colors:nlSep.map(l=>nMapSep[l].color)};
       const fdMapSep={};
-      (isNov?NOV_WEEKS_ACTUAL:isOct?OCT_WEEKS_ACTUAL:SEP_WEEKS_ACTUAL).forEach(k=>{const fd=FIRST_DAY_WEEKLY[k];if(!fd||!fd.rows.length)return;fd.rows.forEach(r=>{if(!fdMapSep[r.name])fdMapSep[r.name]={trial:0,soldQty:0,soldRub:0};fdMapSep[r.name].trial+=r.trial;fdMapSep[r.name].soldQty+=r.soldQty;fdMapSep[r.name].soldRub+=r.soldRub;});});
+      (isDec?DEC_WEEKS_ACTUAL:isNov?NOV_WEEKS_ACTUAL:isOct?OCT_WEEKS_ACTUAL:SEP_WEEKS_ACTUAL).forEach(k=>{const fd=FIRST_DAY_WEEKLY[k];if(!fd||!fd.rows.length)return;fd.rows.forEach(r=>{if(!fdMapSep[r.name])fdMapSep[r.name]={trial:0,soldQty:0,soldRub:0};fdMapSep[r.name].trial+=r.trial;fdMapSep[r.name].soldQty+=r.soldQty;fdMapSep[r.name].soldRub+=r.soldRub;});});
       const fdNamesSep=Object.keys(fdMapSep);
       const fdRowsSep=fdNamesSep.map(n=>{const d=fdMapSep[n];const conv=d.trial>0?Math.round(d.soldQty/d.trial*100):0;return{name:n,...d,conv};});
       const fdTotSep={trial:fdRowsSep.reduce((s,r)=>s+r.trial,0),soldQty:fdRowsSep.reduce((s,r)=>s+r.soldQty,0),soldRub:fdRowsSep.reduce((s,r)=>s+r.soldRub,0)};
@@ -3723,7 +3899,7 @@ function renderMonth(prefix){
     }
 
     // ── Обновить карточки шапки ──
-    {const pfxA=prefix==='mar'?'ma':prefix==='may'?'mya':prefix==='jun'?'jua':prefix==='jul'?'jula':prefix==='aug'?'auga':prefix==='nov'?'nova':prefix==='oct'?'octa':prefix==='sep'?'sepa':'aa';
+    {const pfxA=prefix==='mar'?'ma':prefix==='may'?'mya':prefix==='jun'?'jua':prefix==='jul'?'jula':prefix==='aug'?'auga':prefix==='dec'?'deca':prefix==='nov'?'nova':prefix==='oct'?'octa':prefix==='sep'?'sepa':'aa';
     const safeA=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
     const tAbon=admins.reduce((s,a)=>s+a.abon,0);
     const tTovar=admins.reduce((s,a)=>s+a.tovar,0);
@@ -3739,11 +3915,11 @@ function renderMonth(prefix){
     if(ldrCard){safeA(pfxA+'-leader',ldrCard.name);safeA(pfxA+'-leader-val',fmt(ldrCard.perShift)+' / смену');}
     safeA(pfxA+'-new',   tNewQty+' чел.');
     safeA(pfxA+'-new-rub', fmt(tNewRub));
-    if(prefix==='apr'||prefix==='may'||prefix==='jun'||prefix==='jul'||prefix==='aug'||prefix==='sep'||prefix==='oct'||prefix==='nov'){const avgNew=tNewQty>0?Math.round(tNewRub/tNewQty):0;const el=document.getElementById(pfxA+'-new-avg');if(el)el.textContent=avgNew>0?fmtK(avgNew):'—';}
+    if(prefix==='apr'||prefix==='may'||prefix==='jun'||prefix==='jul'||prefix==='aug'||prefix==='sep'||prefix==='oct'||prefix==='nov'||prefix==='dec'){const avgNew=tNewQty>0?Math.round(tNewRub/tNewQty):0;const el=document.getElementById(pfxA+'-new-avg');if(el)el.textContent=avgNew>0?fmtK(avgNew):'—';}
     }
 
     // Таблица детализации
-    const tb=document.getElementById(prefix==='may'?'mayAdminTable':prefix==='jun'?'junAdminTable':prefix==='jul'?'julAdminTable':prefix==='aug'?'augAdminTable':prefix==='nov'?'novAdminTable':prefix==='oct'?'octAdminTable':prefix==='sep'?'sepAdminTable':'aAdminTable');
+    const tb=document.getElementById(prefix==='may'?'mayAdminTable':prefix==='jun'?'junAdminTable':prefix==='jul'?'julAdminTable':prefix==='aug'?'augAdminTable':prefix==='dec'?'decAdminTable':prefix==='nov'?'novAdminTable':prefix==='oct'?'octAdminTable':prefix==='sep'?'sepAdminTable':'aAdminTable');
     if(!tb)return;tb.innerHTML='';
     const _showAppQty=false; // колонку «Приложение» больше не считаем
     const maxTotal=Math.max(...admins.map(a=>a.total),1);
@@ -3785,7 +3961,7 @@ function renderMonth(prefix){
     // График услуги/товары
     if(_admChart){_admChart.destroy();_admChart=null;}
     const active=admins.filter(a=>a.total>0);
-    const _admCanvas=document.getElementById(prefix==='may'?'chartMayAdmins':prefix==='jun'?'chartJunAdmins':prefix==='jul'?'chartJulAdmins':prefix==='aug'?'chartAugAdmins':prefix==='nov'?'chartNovAdmins':prefix==='oct'?'chartOctAdmins':prefix==='sep'?'chartSepAdmins':'chartAprAdmins');
+    const _admCanvas=document.getElementById(prefix==='may'?'chartMayAdmins':prefix==='jun'?'chartJunAdmins':prefix==='jul'?'chartJulAdmins':prefix==='aug'?'chartAugAdmins':prefix==='dec'?'chartDecAdmins':prefix==='nov'?'chartNovAdmins':prefix==='oct'?'chartOctAdmins':prefix==='sep'?'chartSepAdmins':'chartAprAdmins');
     if(_admCanvas){_admChart=new Chart(_admCanvas,{type:'bar',
       data:{labels:active.map(a=>a.name),datasets:[
         {label:'Услуги',data:active.map(a=>a.abon),backgroundColor:G,borderRadius:4},
@@ -3798,7 +3974,7 @@ function renderMonth(prefix){
 
     // График NEWBIES
     if(_newbiesChart){_newbiesChart.destroy();_newbiesChart=null;}
-    const _newbiesCanvas=document.getElementById(prefix==='may'?'chartMayNewbies':prefix==='jun'?'chartJunNewbies':prefix==='jul'?'chartJulNewbies':prefix==='aug'?'chartAugNewbies':prefix==='nov'?'chartNovNewbies':prefix==='oct'?'chartOctNewbies':prefix==='sep'?'chartSepNewbies':'chartAprNewbies');
+    const _newbiesCanvas=document.getElementById(prefix==='may'?'chartMayNewbies':prefix==='jun'?'chartJunNewbies':prefix==='jul'?'chartJulNewbies':prefix==='aug'?'chartAugNewbies':prefix==='dec'?'chartDecNewbies':prefix==='nov'?'chartNovNewbies':prefix==='oct'?'chartOctNewbies':prefix==='sep'?'chartSepNewbies':'chartAprNewbies');
     if(newbies.labels.length&&_newbiesCanvas){
       _newbiesChart=new Chart(_newbiesCanvas,{type:'bar',
         data:{labels:newbies.labels,datasets:[{label:'Продажи новичкам',data:newbies.revenue,backgroundColor:newbies.colors,borderRadius:6,
@@ -3808,7 +3984,7 @@ function renderMonth(prefix){
           scales:{x:{grid:{color:'rgba(92,105,55,.07)'},ticks:{callback:v=>v.toLocaleString('ru-RU')}},y:{grid:{display:false}}}}
       });
     }
-    const legEl=document.getElementById(prefix==='may'?'mayNewbiesLegend':prefix==='jun'?'junNewbiesLegend':prefix==='jul'?'julNewbiesLegend':prefix==='aug'?'augNewbiesLegend':prefix==='nov'?'novNewbiesLegend':prefix==='oct'?'octNewbiesLegend':prefix==='sep'?'sepNewbiesLegend':'aNewbiesLegend');if(legEl)legEl.innerHTML='';
+    const legEl=document.getElementById(prefix==='may'?'mayNewbiesLegend':prefix==='jun'?'junNewbiesLegend':prefix==='jul'?'julNewbiesLegend':prefix==='aug'?'augNewbiesLegend':prefix==='dec'?'decNewbiesLegend':prefix==='nov'?'novNewbiesLegend':prefix==='oct'?'octNewbiesLegend':prefix==='sep'?'sepNewbiesLegend':'aNewbiesLegend');if(legEl)legEl.innerHTML='';
     if(legEl&&newbies.labels.length){
       const tRev=newbies.revenue.reduce((s,v)=>s+v,0),tQty=newbies.qty.reduce((s,v)=>s+v,0);
       newbies.labels.forEach((l,i)=>{const avg=newbies.qty[i]>0?Math.round(newbies.revenue[i]/newbies.qty[i]):0;legEl.innerHTML+=`<div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:2px;background:${newbies.colors[i]};flex-shrink:0"></div><span><b>${l}</b> — ${newbies.qty[i]} чел., ${fmt(newbies.revenue[i])}, ср.чек ${fmt(avg)}</span></div>`;});
@@ -3816,7 +3992,7 @@ function renderMonth(prefix){
     } else if(legEl){legEl.innerHTML='<div style="color:var(--muted);font-size:12px">Нет данных</div>';}
 
     // Типы абонементов First
-    const typesEl=document.getElementById(prefix==='may'?'mayNewbiesTypes':prefix==='jun'?'junNewbiesTypes':prefix==='jul'?'julNewbiesTypes':prefix==='aug'?'augNewbiesTypes':prefix==='nov'?'novNewbiesTypes':prefix==='oct'?'octNewbiesTypes':prefix==='sep'?'sepNewbiesTypes':'aNewbiesTypes');
+    const typesEl=document.getElementById(prefix==='may'?'mayNewbiesTypes':prefix==='jun'?'junNewbiesTypes':prefix==='jul'?'julNewbiesTypes':prefix==='aug'?'augNewbiesTypes':prefix==='dec'?'decNewbiesTypes':prefix==='nov'?'novNewbiesTypes':prefix==='oct'?'octNewbiesTypes':prefix==='sep'?'sepNewbiesTypes':'aNewbiesTypes');
     if(typesEl){
       const types=newbies.types;
       if(types&&types.length){
@@ -3830,8 +4006,8 @@ function renderMonth(prefix){
     }
 
     // Таблица FIRST_DAY
-    const fdTb=document.getElementById(prefix==='may'?'mayFirstDayTable':prefix==='jun'?'junFirstDayTable':prefix==='jul'?'julFirstDayTable':prefix==='aug'?'augFirstDayTable':prefix==='nov'?'novFirstDayTable':prefix==='oct'?'octFirstDayTable':prefix==='sep'?'sepFirstDayTable':'aFirstDayTable');if(fdTb)fdTb.innerHTML='';
-    const _hasTypeCol=(prefix==='jul'||prefix==='aug'||prefix==='sep'||prefix==='oct'||prefix==='nov');
+    const fdTb=document.getElementById(prefix==='may'?'mayFirstDayTable':prefix==='jun'?'junFirstDayTable':prefix==='jul'?'julFirstDayTable':prefix==='aug'?'augFirstDayTable':prefix==='dec'?'decFirstDayTable':prefix==='nov'?'novFirstDayTable':prefix==='oct'?'octFirstDayTable':prefix==='sep'?'sepFirstDayTable':'aFirstDayTable');if(fdTb)fdTb.innerHTML='';
+    const _hasTypeCol=(prefix==='jul'||prefix==='aug'||prefix==='sep'||prefix==='oct'||prefix==='nov'||prefix==='dec');
     const typeColors=['#5c6937','#A2B9C9','#F0803B','#9b89c4','#aeb49c','#e8c87a'];
     const _mkChips=types=>types.map((t,i)=>`<span style="display:inline-flex;align-items:center;gap:4px;background:${typeColors[i%typeColors.length]}18;border:1px solid ${typeColors[i%typeColors.length]}44;border-radius:16px;padding:2px 8px;font-size:11px;margin:1px 3px 1px 0"><span style="width:6px;height:6px;border-radius:50%;background:${typeColors[i%typeColors.length]};flex-shrink:0"></span>${t.label} — ${t.qty} шт.</span>`).join('');
     if(fdTb&&firstDay.rows.length){
@@ -3866,7 +4042,7 @@ function renderMonth(prefix){
       fdTb.appendChild(tfoot);
     }
     // ── Разбивка смен для Итог мая ──
-    const shiftsBl=document.getElementById(prefix==='may'?'mayShiftsBreakdown':prefix==='jun'?'junShiftsBreakdown':prefix==='jul'?'julShiftsBreakdown':prefix==='aug'?'augShiftsBreakdown':prefix==='nov'?'novShiftsBreakdown':prefix==='oct'?'octShiftsBreakdown':prefix==='sep'?'sepShiftsBreakdown':'aShiftsBreakdown');
+    const shiftsBl=document.getElementById(prefix==='may'?'mayShiftsBreakdown':prefix==='jun'?'junShiftsBreakdown':prefix==='jul'?'julShiftsBreakdown':prefix==='aug'?'augShiftsBreakdown':prefix==='dec'?'decShiftsBreakdown':prefix==='nov'?'novShiftsBreakdown':prefix==='oct'?'octShiftsBreakdown':prefix==='sep'?'sepShiftsBreakdown':'aShiftsBreakdown');
     if(shiftsBl){
       shiftsBl.innerHTML='';
       if(weekKey==='Итог мая'){
@@ -3903,9 +4079,9 @@ function renderMonth(prefix){
         const totOm=raw.reduce((s,a)=>s+(a.shifts_morn||0),0),totOe=raw.reduce((s,a)=>s+(a.shifts_eve||0),0),totO=raw.reduce((s,a)=>s+(a.shifts||0),0),totP=raw.reduce((s,a)=>s+(a.shifts_p||0),0);
         html+=`</tbody><tfoot><tr class="tfoot"><td>Итого</td><td class="r">${totOm}</td><td class="r">${totOe}</td><td class="r"><b>${totO}</b></td><td class="r">${totP}</td><td class="r">${totO+totP}</td></tr></tfoot></table></div>`;
         shiftsBl.innerHTML=html;
-      } else if((weekKey==='Итог сентября'||weekKey==='Итог октября'||weekKey==='Итог ноября')){
+      } else if((weekKey==='Итог сентября'||weekKey==='Итог октября'||weekKey==='Итог ноября'||weekKey==='Итог декабря')){
         const raw=admins;
-        let html=`<div style="margin-top:18px"><h3 style="margin-bottom:8px">Распределение смен · ${isNov?'ноябрь':isOct?'октябрь':'сентябрь'} 2026</h3>
+        let html=`<div style="margin-top:18px"><h3 style="margin-bottom:8px">Распределение смен · ${isDec?'декабрь':isNov?'ноябрь':isOct?'октябрь':'сентябрь'} 2026</h3>
 <table class="stattable"><thead><tr><th>Администратор</th><th class="r">О-утро</th><th class="r">О-вечер</th><th class="r">О (итого)</th><th class="r">П (помощник)</th><th class="r">Всего</th></tr></thead><tbody>`;
         raw.forEach(a=>{
           const om=a.shifts_morn||0,oe=a.shifts_eve||0,o=a.shifts||0,p=a.shifts_p||0;
@@ -3920,17 +4096,17 @@ function renderMonth(prefix){
   }
 
   function renderTovarCats(weekKey){
-    const body=document.getElementById(isSep?(isNov?'novTovarCatsBody':isOct?'octTovarCatsBody':'sepTovarCatsBody'):isAug?'augTovarCatsBody':'julTovarCatsBody');
-    const lbl=document.getElementById(isSep?(isNov?'novTovarCatsLabel':isOct?'octTovarCatsLabel':'sepTovarCatsLabel'):isAug?'augTovarCatsLabel':'julTovarCatsLabel');
+    const body=document.getElementById(isSep?(isDec?'decTovarCatsBody':isNov?'novTovarCatsBody':isOct?'octTovarCatsBody':'sepTovarCatsBody'):isAug?'augTovarCatsBody':'julTovarCatsBody');
+    const lbl=document.getElementById(isSep?(isDec?'decTovarCatsLabel':isNov?'novTovarCatsLabel':isOct?'octTovarCatsLabel':'sepTovarCatsLabel'):isAug?'augTovarCatsLabel':'julTovarCatsLabel');
     if(!body||!lbl) return;
-    const isTotal=isSep?((weekKey==='Итог сентября'||weekKey==='Итог октября'||weekKey==='Итог ноября')):isAug?(weekKey==='Итог августа'):(weekKey==='Итог июля');
-    lbl.textContent=isTotal?(isSep?(isNov?'Итог ноября':isOct?'Итог октября':'Итог сентября'):isAug?'Итог августа':'Итог июля'):weekKey;
+    const isTotal=isSep?((weekKey==='Итог сентября'||weekKey==='Итог октября'||weekKey==='Итог ноября'||weekKey==='Итог декабря')):isAug?(weekKey==='Итог августа'):(weekKey==='Итог июля');
+    lbl.textContent=isTotal?(isSep?(isDec?'Итог декабря':isNov?'Итог ноября':isOct?'Итог октября':'Итог сентября'):isAug?'Итог августа':'Итог июля'):weekKey;
 
     // ── Сбор данных ──
     const CAT_COLORS={'Еда/напитки':'#e8c87a','Косметика':'#A2B9C9','Одежда':'#5C6937','Аксессуары':'#9b89c4','Для дома':'#F0803B','Ковры':'#8d6e63','Сертификат на сумму (Никитская)':'#78909c'};
     let data={};
     if(isTotal){
-      (isSep?(isNov?NOV_WEEKS_ACTUAL:isOct?OCT_WEEKS_ACTUAL:SEP_WEEKS_ACTUAL):isAug?AUG_WEEKS_ACTUAL:JUL_WEEKS_ACTUAL).forEach(wk=>{
+      (isSep?(isDec?DEC_WEEKS_ACTUAL:isNov?NOV_WEEKS_ACTUAL:isOct?OCT_WEEKS_ACTUAL:SEP_WEEKS_ACTUAL):isAug?AUG_WEEKS_ACTUAL:JUL_WEEKS_ACTUAL).forEach(wk=>{
         const wData=TOVAR_CATS_WEEKLY[wk]||{};
         Object.entries(wData).forEach(([admin,cats])=>{
           if(!data[admin]) data[admin]={};
@@ -3951,7 +4127,7 @@ function renderMonth(prefix){
     }
 
     const admins=Object.entries(data).sort((a,b)=>b[1].reduce((s,c)=>s+c.t,0)-a[1].reduce((s,c)=>s+c.t,0));
-    if(!admins.length){body.innerHTML='<p style="color:var(--muted);font-size:12px;padding:8px 0">Нет данных за эту неделю</p>';return;}
+    if(!admins.length){body.innerHTML=isDec?'<p style="color:var(--muted);font-size:12px;padding:8px 0">В выгрузке товаров разбивка по администраторам, дням и часам. Суммы по администраторам показаны в таблице выше.</p>':'<p style="color:var(--muted);font-size:12px;padding:8px 0">Нет данных за эту неделю</p>';return;}
 
     // ── Категории присутствующие в этих данных ──
     const allCats=[...new Set(admins.flatMap(([,cats])=>cats.map(c=>c.c)))];
@@ -4012,11 +4188,11 @@ function renderMonth(prefix){
   }
 
   // ── INIT tabs ──
-  const MONTH_WEEKS_TABS=isSep?(isNov?NOV_ADMIN_WEEKS:isOct?OCT_ADMIN_WEEKS:SEP_ADMIN_WEEKS):isAug?AUG_ADMIN_WEEKS:isJul?JUL_ADMIN_WEEKS:isJun?JUN_ADMIN_WEEKS:[];
+  const MONTH_WEEKS_TABS=isSep?(isDec?DEC_ADMIN_WEEKS:isNov?NOV_ADMIN_WEEKS:isOct?OCT_ADMIN_WEEKS:SEP_ADMIN_WEEKS):isAug?AUG_ADMIN_WEEKS:isJul?JUL_ADMIN_WEEKS:isJun?JUN_ADMIN_WEEKS:[];
   const initWeek=isMay?'25–31 мая':(isJun||isJul||isAug||isSep)?(MONTH_WEEKS_TABS.length>0?MONTH_WEEKS_TABS[MONTH_WEEKS_TABS.length-1]:null):'27 апр–3 мая';
   if(isJun||isJul||isAug||isSep){
-    const totLabel=isSep?(isNov?'Итог ноября':isOct?'Итог октября':'Итог сентября'):isAug?'Итог августа':isJul?'Итог июля':'Итог июня';
-    const tabsContId=isSep?(isNov?'novAdminWeekTabs':isOct?'octAdminWeekTabs':'sepAdminWeekTabs'):isAug?'augAdminWeekTabs':isJul?'julAdminWeekTabs':'junAdminWeekTabs';
+    const totLabel=isSep?(isDec?'Итог декабря':isNov?'Итог ноября':isOct?'Итог октября':'Итог сентября'):isAug?'Итог августа':isJul?'Итог июля':'Итог июня';
+    const tabsContId=isSep?(isDec?'decAdminWeekTabs':isNov?'novAdminWeekTabs':isOct?'octAdminWeekTabs':'sepAdminWeekTabs'):isAug?'augAdminWeekTabs':isJul?'julAdminWeekTabs':'junAdminWeekTabs';
     const tabsCont=document.getElementById(tabsContId);
     if(tabsCont){
       if(MONTH_WEEKS_TABS.length===0){
@@ -4035,7 +4211,7 @@ function renderMonth(prefix){
     }
   }
   if(initWeek) renderAdminWeek(initWeek);
-  const tabsId=isMay?'#mayAdminWeekTabs':isJun?'#junAdminWeekTabs':isJul?'#julAdminWeekTabs':isAug?'#augAdminWeekTabs':isSep?(isNov?'#novAdminWeekTabs':isOct?'#octAdminWeekTabs':'#sepAdminWeekTabs'):'#adminWeekTabs';
+  const tabsId=isMay?'#mayAdminWeekTabs':isJun?'#junAdminWeekTabs':isJul?'#julAdminWeekTabs':isAug?'#augAdminWeekTabs':isSep?(isDec?'#decAdminWeekTabs':isNov?'#novAdminWeekTabs':isOct?'#octAdminWeekTabs':'#sepAdminWeekTabs'):'#adminWeekTabs';
   document.querySelectorAll(tabsId+' .wtab').forEach(btn=>{
     btn.addEventListener('click',function(){
       document.querySelectorAll(tabsId+' .wtab').forEach(b=>b.classList.remove('active'));
@@ -4050,7 +4226,8 @@ document.addEventListener('DOMContentLoaded', function(){
   // Определяем последний месяц из данных автоматически
   const n = WEEKS.labels.length - 1;
   let latestId = 'apr';
-  if(WEEKS.isNovember && WEEKS.isNovember[n]) latestId = 'nov';
+  if(WEEKS.isDecember && WEEKS.isDecember[n]) latestId = 'dec';
+  else if(WEEKS.isNovember && WEEKS.isNovember[n]) latestId = 'nov';
   else if(WEEKS.isOctober && WEEKS.isOctober[n]) latestId = 'oct';
   else if(WEEKS.isSeptember && WEEKS.isSeptember[n]) latestId = 'sep';
   else if(WEEKS.isAugust && WEEKS.isAugust[n]) latestId = 'aug';
@@ -4067,7 +4244,7 @@ document.addEventListener('DOMContentLoaded', function(){
     document.querySelectorAll('.mpane').forEach(p => p.classList.remove('active'));
     document.getElementById('month-' + latestId).classList.add('active');
     // Переключаем кнопки месяцев
-    const nameMap = {mar:'Март', apr:'Апрель', may:'Май', jun:'Июнь', jul:'Июль', aug:'Август', sep:'Сентябрь', oct:'Октябрь', nov:'Ноябрь'};
+    const nameMap = {mar:'Март', apr:'Апрель', may:'Май', jun:'Июнь', jul:'Июль', aug:'Август', sep:'Сентябрь', oct:'Октябрь', nov:'Ноябрь', dec:'Декабрь'};
     document.querySelectorAll('.mbtn').forEach(b => {
       b.classList.remove('active');
       if(b.textContent.trim() === nameMap[latestId]) b.classList.add('active');
